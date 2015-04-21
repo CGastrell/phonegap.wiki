@@ -5,12 +5,10 @@ Phonegap incluye muchas funcionalidades, para ver una ayuda rapida, ejecutar
 ```
 phonegap help
 ```
-![Phonegap cli -v](https://camo.githubusercontent.com/2e582b74699688ab86264454ce2dfcaaac233d69/687474703a2f2f7374617469632e6d69636861656c62726f6f6b732e63612f70686f6e656761702d776f726b73686f702f70686f6e656761702d636c692e706e67)
-
 
 ## Phonegap help
 
-Tipeando `phonegap help` en nuestra consola de comandos podemos acceder a ayuda de **cada tema**. 
+Tipeando `phonegap help <comando>` en nuestra consola de comandos podemos acceder a ayuda de **cada comando**. 
 
 ```
 Usage: phonegap [options] [commands]
