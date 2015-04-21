@@ -20,6 +20,8 @@ Phonegap es desarrollado por la empresa Nitobi. En 2011 Adobe compra Nitobi al m
 
 Phonegap genera una estructura en la cual podemos desarrollar una pagina en HTML5, Javascript y CSS que luego usara dentro de una aplicacion predefinida. Esta aplicacion embebera el codigo HTML en un componente del sistema operativo: UIWebView (iOS) y WebView (Android). Como suele suceder en estos casos, el componente tiene, por seguridad, muchas restricciones de acceso al sistema operativo y hardware del dispositivo.
 
+http://agiliq.com/blog/2012/09/dissecting-phonegaps-architecture/
+
 Para contrarrestar estas limitaciones, Phonegap ofrece un sistema modular que permite el registro de *plugins*. Este sistema modular es llamado *bridge* (puente) y se encarga de generar una interfaz entre el codigo Javascript corriendo en el componente web y las llamadas a funcionalidades nativas del sistema operativo.
 
 ![Arquitectura de phonegap apps](https://html5hu.files.wordpress.com/2011/10/phonegap-architecture-by-ibm-29-july-2011-modules-instead-plug-ins.jpg)
