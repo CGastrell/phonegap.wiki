@@ -70,6 +70,6 @@ phonegap create prueba
 Este comando deberia crear una aplicacion basica en una carpeta **test**. Para probar que todo este funcionando, ingresar a la carpeta y emular la aplicacion corriendo.
 
 ```
-cd test
+cd prueba
 phonegap emulate android
 ```
