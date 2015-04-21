@@ -22,6 +22,8 @@ Phonegap genera una estructura en la cual podemos desarrollar una pagina en HTML
 
 Para contrarrestar estas limitaciones, Phonegap ofrece un sistema modular que permite el registro de *plugins*. Este sistema modular es llamado *bridge* (puente) y se encarga de generar una interfaz entre el codigo Javascript corriendo en el componente web y las llamadas a funcionalidades nativas del sistema operativo.
 
+![Arquitectura de phonegap apps](https://html5hu.files.wordpress.com/2011/10/phonegap-architecture-by-ibm-29-july-2011-modules-instead-plug-ins.jpg)
+
 ### Plugins
 
 Los plugins de Phonegap son los mismos que para el proyecto Apache Cordova, sin embargo, Phonegap solo cuenta como *core plugins* aquellos que han sido curados y mantenidos de manera tal que soportan la mayoria de las plataformas (dando enfasis a la idea *multiplataforma* del framework).
