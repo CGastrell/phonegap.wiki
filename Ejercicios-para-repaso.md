@@ -34,7 +34,7 @@ Coupe.prototype.getColor = function() {
 }
 ```
 
-1. Extender la clase `Vehiculo` siguiendo el patron de `Coupe` para generar una subclase `Camion` que tenga las propiedades:
+1. Extender la clase `Vehiculo` para generar una subclase `Camion` que tenga las propiedades:
   1. `puertas` igual a 2
   1. `ruedas` igual a 10
 1. Agregar metodo `getRuedas` a la clase `Camion`, que devuelva la cantidad de ruedas del camion.
