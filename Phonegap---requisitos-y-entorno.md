@@ -60,16 +60,18 @@ Debemos configurar ciertas variables de entorno, para eso hay que hacer click co
 
 Para correr las aplicaciones sin tener que utilizar un dispositivo real podemos crear un *Virtual Device*.
 
-Ubicar la carpeta de instalacion del Android SDK, ejecutar *ADB Manager* y crear un dispositivo estandar.
+Ubicar la carpeta de instalacion del Android SDK, ejecutar *ADB Manager* y crear un dispositivo a partir de una definicion estandar.
 
 ## Prueba
 Una vez concretados todos los pasos, abrir una ventana de comando y ejecutar:
 ```
 phonegap create prueba
 ```
-Este comando deberia crear una aplicacion basica en una carpeta **test**. Para probar que todo este funcionando, ingresar a la carpeta y emular la aplicacion corriendo.
+Este comando deberia crear una aplicacion basica en una carpeta **prueba** (no tiene que estar creada, phonegap la creara). Para probar que todo este funcionando, ingresar a la carpeta y emular la aplicacion corriendo.
 
 ```
 cd prueba
 phonegap emulate android
 ```
+
+Ante errores, anotar el error. A esta altura puede fallar el emulador, las descargas que phonegap necesita hacer para crear y correr el proyecto (proyecto basico y plataforma de android de phonegap).
