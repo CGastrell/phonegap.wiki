@@ -21,12 +21,12 @@ Una vez instalados los drivers y configurado el dispositivo, verificar que podam
 
 Abrir una ventana de comando y ejecutar:
 ```
-phonegap create prueba1 --id com.coderhouse.prueba --name "Prueba 1" -src templates\hello-world
+phonegap create prueba1 --id com.coderhouse.prueba --name "00 Prueba 1" -src templates\hello-world
 ```
 
 * `phonegap create prueba1`: comando de phonegap para crear una aplicacion en una carpeta *prueba1*
 * `--id com.coderhouse.prueba`: el id de la aplicacion. Es mejor si se usan id's distintos para cada prueba
-* `--name "Prueba1"`: el nombre de nuestra aplicacion
+* `--name "00 Prueba1"`: el nombre de nuestra aplicacion (el doble cero es para ubicar rapidamente nuestra aplicacion)
 * `-src templates\hello-world`: para evitar que phonegap busque los archivos para el proyecto en internet, proveemos una ruta a donde se halla otro proyecto ;)
 
 Una vez creado, entramos al directorio del proyecto *prueba1* y corremos el proyecto con phonegap:
