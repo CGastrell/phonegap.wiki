@@ -29,16 +29,16 @@ phonegap create <path> <id> <name>
 ```
 
   * `path` es la carpeta que se creara para el proyecto
-  * `id` es un identificador de la aplicacion con forma de FQCN (o reverse DNS). Si no se provee, se usara `com.phonegap.hello-world` por defecto. Ej: `ar.gob.gcba.prueba1`
-  * `name` es el nombre de la aplicacion. Por defecto las aplicaciones de phonegap se llaman "Hello World". Ej: *Encuestas GCBA*
+  * `id` es un identificador de la aplicacion con forma de FQCN (o reverse DNS). Si no se provee, se usara `com.phonegap.hello-world` por defecto. Ej: `com.coderhouse.prueba1`
+  * `name` es el nombre de la aplicacion. Por defecto las aplicaciones de phonegap se llaman "Hello World". Ej: *Mi Nueva App*
 
 El comando `create` tambien puede llamarse especificando cada parametro por separado:
 ```
-phonegap create encuestas --name "Encuestas GCBA" --id ar.gob.gcba.encuestas1
+phonegap create mi-app --name "Mi App" --id ar.com.coderhouse.miapp
 
 // o en su forma abreviada:
 
-phonegap create encuestas -i ar.gobgcba.encuestas1 -n "Encuestas GCBA"
+phonegap create mi-app -i ar.com.coderhouse.miapp -n "Mi App"
 ```
 
 Si bien al momento de desarrollar y probar pueda parecer inutil configurar estos parametros, sera importante al momento de publicacion de una aplicacion. En las tiendas de aplicaciones, tanto el **id** como la **version** son corroborados antes de poder hacer una aplicacion o incluso llegar a publicarla.
