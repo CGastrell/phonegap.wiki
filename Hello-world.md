@@ -39,4 +39,13 @@ Luego de un momento deberiamos ver la aplicacion corriendo en el dispositivo con
 
 **Nota**: es preferible *despertar* el dispositivo mientras se corre el comando. En algunas ocasiones el comando de Phonegap no puede traer al dispositivo de su estado bloqueado.
 
+## Instalar plugin
+
+Para instalar el plugin debemos estar dentro de la carpeta del proyecto (prueba1). Instalar el plugin *device* de esta manera:
+
+```
+phonegap plugin add ..\templates\org.apache.cordova.device
+```
+
+En este caso, a diferencia de la manera usual, proveemos al comando `plugin add` con la ruta a donde se encuentra el plugin a instalar. De esta forma no es necesario contar con una conexion a internet.
 
