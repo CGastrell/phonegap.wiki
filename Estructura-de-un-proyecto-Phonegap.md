@@ -72,15 +72,14 @@ Este archivo define un objeto *app* con metodos:
 * `app.onDeviceReady()`: es la funcion que se adosa al evento *deviceready*. Nota sobre la nomenclatura de las funciones.
 * `receivedEvent(event)`: una funcion que muestra el evento recibido en pantalla.
 
-Entonces, el orden de ejecucion es:
+Basicamente, `app.initialize()` llama a `app.bindEvents()`. Esta adosa `app.onDeviceReady()` como *listener* al evento `deviceready`. Y esta ultima ejecuta `app.receivedEvent(event)`.
 
-1. app.initialize()
+*app.initialize()*
 ```
     <script type="text/javascript" src="js/index.js"></script>
     <script type="text/javascript">
       app.initialize(); // <--------------
     </script>
 ```
-Una vez cargado el archivo `index.js` (puede verse arriba), `index.html` llama a `app.initialize()`
 
-2. asdasd
+Es importante entender la cadencia de llamadas. Entendiendo la secuencia de funcionamiento podemos inferir que, si quisieramos ejecutar nuestro propio codigo, tendriamos que hacerlo dentro de `app.onDeviceReady()`, ya que esta funcion solo se ejecutara una vez que la aplicacion esta lista.
