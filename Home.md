@@ -13,3 +13,4 @@ Programa
   1. [Plugin Device](Plugin-device)
   1. [Debugging](Debugging)
   1. [Incorporando un framework CSS](Incorporando-un-framework-CSS)
+  1. [Plugin Vibration](Plugin-vibration)
