@@ -8,7 +8,6 @@ Programa
   1. [Phonegap CLI](Phonegap-CLI)
   1. [Primeros ejercicios con Phonegap](Ejercicio Phonegap)
   1. [Plugins](Plugins-y-Plugman)
-  1. [Instalar un plugin](Instalar-plugin)
 1. [Hello world](Hello-world)
   1. [Estructura de un proyecto Phonegap](Estructura-de-un-proyecto-Phonegap)
   1. [Plugin Device](Plugin-device)
