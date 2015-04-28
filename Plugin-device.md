@@ -50,3 +50,17 @@ modificarlo agregando un tag `p`:
       </div>
     </div>
 ```
+
+Luego modificamos en archivo `index.js` y modificamos estas lineas:
+```javascript
+    onDeviceReady: function() {
+        document.getElementById('device').innerHTML = device.manufacturer + ' ' + device.model;
+        app.receivedEvent('deviceready');
+    },
+```
+
+`document.getElementById('device')` busca en nuestra pagina un tag/elemento cuyo ID sea *device*.
+`.innerHTML` accedemos a la propiedad y le asignamos un valor de texto:
+`device.manufacturer  + " " + device.model` concatenamos la marca y el modelo del dispositivo
+
+Finalmente corremos el proyecto nuevamente y cuando la aplicacion se abra podremos ver, debajo del logo de Phonegap, la marca y el modelo del dispositivo.
