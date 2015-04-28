@@ -2,9 +2,9 @@ Para ayudarnos a crear una aplicacion para moviles incorporaremos un framework C
 
 ## Que es un framework CSS?
 
-Los frameworks CSS son una serie de reglas y utilidades de base para cualquier aplicacion web. Estan construidos con distintas estrategias pero el fin es el mismo: sin duplicar codigo, que el HTML se vea bien (o lo mejor posible) en cualquier tamaño. 
+Los frameworks CSS son una serie de reglas y utilidades de base para cualquier aplicacion web. Estan construidos con distintas estrategias pero el fin es el mismo: sin duplicar codigo que el HTML se vea bien (o lo mejor posible) en cualquier tamaño. 
 
-Surgieron ante la necesidad de poder mostrar el mismo HTML en pantallas de distintos tamaños. Utilizan *media queries* para determinar las dimensiones y configurar reglas CSS segun las propiedades de la pantalla.
+Surgieron ante la necesidad de poder mostrar el mismo HTML en pantallas de distintos tamaños. Utilizan *media queries* para determinar las dimensiones y configurar reglas CSS segun las propiedades de la pantalla, generando asi estilos *responsive* que pueden adaptarse.
 
 ## Ejemplos
 
