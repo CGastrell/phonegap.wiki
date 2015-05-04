@@ -14,3 +14,8 @@ Programa
   1. [Debugging](Debugging)
   1. [Incorporando un framework CSS](Incorporando-un-framework-CSS)
   1. [Plugin Vibration](Plugin-vibration)
+1. Repaso
+  1. Plugin Battery Status
+  1. jQuery Mobile
+  1. Navegacion
+  1. Plugin Dashboard
