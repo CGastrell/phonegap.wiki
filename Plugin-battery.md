@@ -44,6 +44,8 @@ function onBatteryStatus(info) {
 }
 ```
 
+## Prueba
+
 Editar el archivo `www/js/index.js` y agregar a `app` los metodos:
 ```javascript
 var app = {
