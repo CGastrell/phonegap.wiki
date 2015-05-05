@@ -20,9 +20,11 @@ A diferencia del plugin *Device*, *Batter Status* no brinda ningun metodo. En lu
   * batterycritical: se emite cuando el nivel de bateria alcanza nivel *critico*. Este valor es determinado por el sistema operativo.
   * batterylow: se emite cuando el nivel de bateria alcanza nivel *bajo*. Este valor es determinado por el sistema operativo.
 
-La funcion que maneja cualquiera de los 3 eventos recibe un objeto con 2 propiedades:
+La funcion que maneja cualquiera de los 3 eventos recibe un objeto *Event*:
   * `level` {Numero}: entero entre 1 y 100, corresponde al porcentaje de carga de bateria.
   * `isPlugged' {Boolean}: verdadero/falso que indica si el dispositivo esta enchufado.
+
+Nota: el evento recibido tiene todas las propiedades de un evento, solo se especifican las pertinentes a este plugin.
 
 El evento puede ser *escuchado* desde el objeto `window`:
 
@@ -38,6 +40,81 @@ window.addEventListener("batterystatus", onBatteryStatus, false);
 
 function onBatteryStatus(info) {
     // Manejar el evento
-    console.log("Carga: " + info.level + "; Enchufado: " + info.isPlugged);
+    alert("Carga: " + info.level + "; Enchufado: " + info.isPlugged);
 }
 ```
+
+Editar el archivo `www/js/index.js` y agregar a `app` los metodos:
+```javascript
+var app = {
+    //...
+    //...,
+    onBatteryStatus: function(evt) {
+        // Manejar el evento
+        alert("Carga: " + evt.level + "%; Enchufado: " + evt.isPlugged);
+    },
+    onBatteryCritical: function(evt) {
+        // Que hacer cuando llegue a nivel critico
+        alert("Nivel de bateria critico " + evt.level + "%\nBuscar enchufe!");
+    }
+```
+
+Y en la funcion que maneja el evento `deviceready`, agregar:
+```javascript
+onDeviceReady: function() {
+  app.receivedEvent('deviceready');
+  window.addEventListener('batterystatus', app.onBatteryStatus, false);
+  window.addEventListener('batterycritical', app.onBatteryCritical, false);
+},
+```
+
+Correr la aplicacion y verificar el funcionamiento:
+```
+phonegap run android
+```
+
+## Html
+Modificar el archivo `www/index.html`, eliminar la llamada a `www/css/index.css` y agregar estilos:
+```html
+<!-- <link rel="stylesheet" type="text/css" href="css/index.css" /> -->
+<style>
+    @viewport{height:device-height}
+    @viewport{width:device-width}
+    html, body {
+        margin:0;
+        padding:0;
+        height: 100%;
+        position: relative;
+        background-color: #DDD;
+    }
+    #container {
+        height: 0%;
+        width: 100%;
+        position: absolute;
+        bottom: 0;
+        background-color: green;
+    }
+    h1 {text-align: center;}
+</style>
+```
+
+Agregar `id` al `div` principal:
+```html
+...
+<div class="app" id="container">
+...
+```
+
+Modificar la funcion que maneja el evento `batterystatus` para que se vea asi:
+```javascript
+onBatteryStatus: function(evt) {
+    // Manejar el evento
+    document.getElementById('container').style.height=evt.level + "%";
+    document.getElementsByTagName('h1')[0].innerHTML=evt.level + "%";
+    var p = document.querySelector('.received');
+    var status = evt.isPlugged ? "Enchufado" : "Desenchufado";
+    p.innerHTML = p.innerHTML + "<br />" + status;
+}
+```
+
+Volver a correr la aplicacion, probar desenchufando y volviendo a enchufar el dispositivo.
