@@ -16,13 +16,13 @@ phonegap plugin add ..\templates\org.apache.cordova.battery-status
 ## Uso
 A diferencia del plugin *Device*, *Batter Status* no brinda ningun metodo. En lugar de eso, *Battery Status* emite 3 tipos de evento:
 
-  * batterystatus: se emite cuando el nivel de la bateria cambia al menos en un 1%, cuando se enchufa y cuando se desenchufa.
-  * batterycritical: se emite cuando el nivel de bateria alcanza nivel *critico*. Este valor es determinado por el sistema operativo.
-  * batterylow: se emite cuando el nivel de bateria alcanza nivel *bajo*. Este valor es determinado por el sistema operativo.
+  * **batterystatus**: se emite cuando el nivel de la bateria cambia al menos en un 1%, cuando se enchufa y cuando se desenchufa.
+  * **batterycritical**: se emite cuando el nivel de bateria alcanza nivel *critico*. Este valor es determinado por el sistema operativo.
+  * **batterylow**: se emite cuando el nivel de bateria alcanza nivel *bajo*. Este valor es determinado por el sistema operativo.
 
 La funcion que maneja cualquiera de los 3 eventos recibe un objeto *Event*:
   * `level` {Numero}: entero entre 1 y 100, corresponde al porcentaje de carga de bateria.
-  * `isPlugged' {Boolean}: verdadero/falso que indica si el dispositivo esta enchufado.
+  * `isPlugged` {Boolean}: verdadero/falso que indica si el dispositivo esta enchufado.
 
 Nota: el evento recibido tiene todas las propiedades de un evento, solo se especifican las pertinentes a este plugin.
 
