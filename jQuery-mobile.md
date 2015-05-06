@@ -23,11 +23,32 @@ En el archivo `www/index.html` reemplazar la referencia a `css/index.css` por `c
 <link rel="stylesheet" type="text/css" href="css/jquery.mobile-1.4.5.min.css" />
 ```
 
-Y agregar llamadas para librerias `jquery` y `jquery.mobile` entre la llamada a `cordova.js` y `js/index.js`:
+Y agregar llamadas para librerias `jquery` y `jquery.mobile`:
 
-```
+```html
 <script type="text/javascript" src="cordova.js"></script>
+<script type="text/javascript" src="js/index.js"></script>
 <script type="text/javascript" src="js/jquery.min.js"></script>
 <script type="text/javascript" src="js/jquery.mobile-1.4.5.min.js"></script>
-<script type="text/javascript" src="js/index.js"></script>
 ```
+
+Con estos pasos la pagina tiene todo lo que necesita para iniciarse correctamente.
+
+## Contenido
+
+Agregar una *pagina*. Una pagina en jQuery Mobile es un elemento con un atributo `data-role=page`. Agregamos siempre un `id` para luego identificarla.
+```
+  <div data-role="page" id="home">
+    <div data-role="header">
+      <h1>Encabezado</h1>
+    </div>
+    <div data-role="content">
+      Contenido
+    </div>
+    <div data-role="footer">
+      Pie
+    </div>
+  </div>
+```
+
+Las paginas tienen 3 componentes basicos: `header`, `content` y `footer`. Estos ayudaran a crear el contenido de manera ordenada.
