@@ -16,6 +16,7 @@ Programa
   1. [Plugin Vibration](Plugin-vibration)
 1. [Sumando partes](Sumando-partes)
   1. [Plugin Battery Status](Plugin-battery)
+  1. [Un poco de jQuery](jQuery)
   1. [jQuery Mobile](jQuery-mobile)
   1. [Navegacion](Navegacion-jquery-mobile)
   1. [Plugin Dashboard](Plugin-dashboard)
