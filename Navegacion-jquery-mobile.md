@@ -88,3 +88,5 @@ Para lograr una vista asi, incluiremos el siguiente codigo en el `<div data-role
     </ul>
   </div>
 ```
+
+Este codigo en el `footer` agrega un *widget* `data-role="navbar"` de navegacion. Los *widgets* son componentes que jQuery Mobile inicializa en base a sus atributos.
