@@ -7,6 +7,7 @@ A su vez, la navegacion es efectuada a traves de llamadas internas, logrando un 
 En el ultimo ejercicio incorporamos jQuery Mobile a una aplicacion de Phonegap. Para agregar mas paginas solo debemos insertar mas elementos (`div`) con el atributo `data-role="page"`:
 
 ```
+  <!-- Pagina home -->
   <div data-role="page" id="home">
     <div data-role="header">
       <h1>Encabezado</h1>
@@ -19,6 +20,7 @@ En el ultimo ejercicio incorporamos jQuery Mobile a una aplicacion de Phonegap. 
     </div>
   </div>
 
+  <!-- Pagina otra -->
   <div data-role="page" id="otra">
     <div data-role="header">
       <h1>Otro encabezado</h1>
@@ -46,7 +48,8 @@ Continuando con el ejemplo anterior:
       <h1>Encabezado</h1>
     </div>
     <div data-role="content">
-      Contenido
+      <h3>This is the homescreen of the App</h3>
+      <img src="icon.png">
       <br />
       <a href="#otra">Pagina siguiente</a>
     </div>
@@ -67,5 +70,21 @@ Continuando con el ejemplo anterior:
     <div data-role="footer">
       Otro Pie
     </div>
+  </div>
+```
+
+Agregar estos ejemplos al codigo del ejercicio anterior.
+
+## Vistas a la mobile
+
+En dispositivos mobiles el espacio es reducido. La tendencia ha sido incluir navegacion por *tabs*: vinculos en forma de botones al pie de las paginas.
+
+Para lograr una vista asi, incluiremos el siguiente codigo en el `<div data-role="footer" data-position="fixed">` de ambas paginas. El vinculo correspondiente a la pagina debe llevar las clases que se ven en este ejemplo (este es el `footer` de `home`):
+```
+  <div data-role="navbar" data-iconpos="bottom">
+    <ul>
+      <li><a href="#home" data-iconpos="top" data-icon="home" class="ui-btn-active ui-state-persist">Home</a></li>
+      <li><a href="#test" data-iconpos="top" data-icon="star" class="">Test</a></li>
+    </ul>
   </div>
 ```
