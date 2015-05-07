@@ -40,7 +40,7 @@ Las clases `.ui-btn-active` y `ui-state-persist` se utilizan en el vinculo de la
 ## Pagina Device
   * Duplicar la pagina `home`
   * Modificar el contenido del `div data-role="content"`
-    * Agregar un `id="deviceinfo" al tag `p`
+    * Agregar un `id="deviceinfo"` al tag `p`
   * Modificar el vinculo de `footer`, ubicar las clases en el vinculo `Device`
 
 ```html
@@ -65,3 +65,68 @@ onDeviceReady: function() {
   });
 }
 ```
+
+Correr la aplicacion y verificar
+```
+phonegap run android
+```
+## Pagina Vibration
+  * Duplicar la pagina `home`
+  * Modificar el contenido del `div data-role="content"`
+    * Agregar un boton con `id="vibrate"` dentro del tag `p`
+    * Agregar un boton con `id="morse"` dentro del tag `p`
+  * En el `footer`, ubicar las clases activas en el vinculo `Vibration`
+
+Un boton (lindo) en jQuery puede escribirse como un vinculo con la clase `ui-btn`:
+```html
+<a href="#" id="vibrate" class="ui-btn">Demo vibrate</a>
+```
+
+En el archivo `www/js/index.js`, dentro de la funcion que recibe el evento `deviceready`, agregar una funcion para manejar el evento `click` de los botones que agregamos:
+```javascript
+$('#vibrate').on('click', function(evt) {
+  evt.preventDefault();
+  navigator.vibrate(1000);
+  return false;
+});
+```
+
+Correr la aplicacion y verificar: `phonegap run android`
+
+## Pagina Bateria
+  * Duplicar la pagina `home`
+  * Modificar el contenido del `div data-role="content"`
+    * Agregar un `id="batterylevel"` al tag `p`
+  * En el `footer`, ubicar las clases activas en el vinculo `Battery`
+
+Vamos a escuchar el evento y modificar el tag `p` para mostrar el estado de la bateria.
+
+Editar el archivo `www/js/index.js`. Agregar una funcion para recibir el evento 'batterystatus':
+```javascript
+    $(window).on('batterystatus', function(evt){
+      var color = evt.isPlugged ? 'green' : 'orange';
+      $('#batterylevel')
+        .css('color','white')
+        .css('text-align','center')
+        .css('width', evt.level + "%")
+        .css('background-color', color)
+        .text(evt.level + "%");
+    });
+```
+
+Probar la aplicacion
+
+## Extras
+
+Agregar a la funcion que maneja el evento 'batterystatus' para que vibre 500ms cada vez que suceda el evento (probar enchufando y desenchufando)
+
+Agregamos 2 botones en la pagina Vibration, pero solo le dimos funcionalidad a uno. El otro tiene un `id="morse"`. Utilizar el ejemplo del boton `vibrate`, agregar un evento `click`.
+
+Agregar una lista vacia en la pagina de Bateria:
+```html
+<ul data-role="listview" id="batteryevents" class="ui-listview">
+</ul>
+```
+Usar la funcion que maneja el evento 'batterystatus' para agregar un tag `li` a la lista con el texto "Cargando" o "Desenchufado" cada vez que suceda.
+
+Jugar un poco.
