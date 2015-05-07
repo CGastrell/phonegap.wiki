@@ -6,7 +6,7 @@ A su vez, la navegacion es efectuada a traves de llamadas internas, logrando un 
 
 En el ultimo ejercicio incorporamos jQuery Mobile a una aplicacion de Phonegap. Para agregar mas paginas solo debemos insertar mas elementos (`div`) con el atributo `data-role="page"`:
 
-```
+```html
   <!-- Pagina home -->
   <div data-role="page" id="home">
     <div data-role="header">
@@ -35,14 +35,14 @@ En el ultimo ejercicio incorporamos jQuery Mobile a una aplicacion de Phonegap. 
 ```
 
 Si bien esto significa un mejor rendimiento, la navegacion entre paginas tambien es particular. Dado el ejemplo anterior, para navegar las paginas debemos agregar vinculos del estilo:
-```
+```html
 <a href="#otra">Otra pagina</a>
 <a href="#home">Pagina principal</a>
 ```
 
 Continuando con el ejemplo anterior:
 
-```
+```html
   <div data-role="page" id="home">
     <div data-role="header">
       <h1>Encabezado</h1>
@@ -80,7 +80,7 @@ Agregar estos ejemplos al codigo del ejercicio anterior.
 En dispositivos mobiles el espacio es reducido. La tendencia ha sido incluir navegacion por *tabs*: vinculos en forma de botones al pie de las paginas.
 
 Para lograr una vista asi, incluiremos el siguiente codigo en el `<div data-role="footer" data-position="fixed">` de ambas paginas. El vinculo correspondiente a la pagina debe llevar las clases que se ven en este ejemplo (este es el `footer` de `home`):
-```
+```html
   <div data-role="navbar" data-iconpos="bottom">
     <ul>
       <li><a href="#home" data-iconpos="top" data-icon="home" class="ui-btn-active ui-state-persist">Home</a></li>
