@@ -91,4 +91,18 @@ Para lograr una vista asi, incluiremos el siguiente codigo en el `<div data-role
 
 Este codigo en el `footer` agrega un *widget* `data-role="navbar"` de navegacion. Los *widgets* son componentes que jQuery Mobile inicializa en base a sus atributos.
 
+Una vez aplicados estos cambios, correr la aplicacion en el dispositivo y verificar su funcionamiento.
+
+## Opciones
+
+Hay opciones que pueden configurarse en jQuery Mobile para mejorar la navegacion y funcionalidad en los dispositivos.
+
+```javascript
+    $.mobile.allowCrossDomainPages = true;
+    $.support.cors = true;
+    $.mobile.buttonMarkup.hoverDelay = 0;
+    $.mobile.pushStateEnabled = false;
+    $.mobile.defaultPageTransition = "none";
+```
+
 Ref: [jQuery Mobile](http://demos.jquerymobile.com/1.4.5/)
