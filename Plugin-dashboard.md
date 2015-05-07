@@ -13,7 +13,7 @@ Con lo visto hasta ahora, el siguiente ejercicio es para crear una aplicacion qu
 
 Crear un proyecto
 ```
-phonegap create prueba5 --name "00 Prueba 5" -src templates\blank
+phonegap create prueba5 --name "00 Prueba 5" -src templates\jqm
 ```
 
 Instalar los plugins
