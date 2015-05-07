@@ -31,16 +31,16 @@ El evento puede ser *escuchado* desde el objeto `window`:
 ```javascript
 window.addEventListener("batterycritical", onBatteryCritical, false);
 
-function onBatteryCritical(info) {
+function onBatteryCritical(event) {
     // Que hacer cuando llegue a nivel critico
-    alert("Nivel de bateria critico " + info.level + "%\nBuscar enchufe!");
+    alert("Nivel de bateria critico " + event.level + "%\nBuscar enchufe!");
 }
 
 window.addEventListener("batterystatus", onBatteryStatus, false);
 
-function onBatteryStatus(info) {
+function onBatteryStatus(event) {
     // Manejar el evento
-    alert("Carga: " + info.level + "; Enchufado: " + info.isPlugged);
+    alert("Carga: " + event.level + "; Enchufado: " + event.isPlugged);
 }
 ```
 
