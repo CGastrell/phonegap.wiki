@@ -20,3 +20,5 @@ Programa
   1. [jQuery Mobile](jQuery-mobile)
   1. [Navegacion](Navegacion-jquery-mobile)
   1. [Plugin Dashboard](Plugin-dashboard)
+1. [Revision de Plugin Dashboard](Plugin-dashboard-review)
+  1. [Paginas extra](Paginas-extra)
