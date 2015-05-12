@@ -17,7 +17,9 @@ Estos vinculos se muestran al pie y fuimos asignando las clases `ui-btn-active u
 ## Otras paginas
 No todas las paginas deben poder accederse desde un vinculo visible, algunas solo responderan a ciertos pedidos.
 
-Para probar esto, vamos a agregar una pagina para mostrar detalle de los eventos de bateria. Esta pagina no tiene por que estar en la navegacion principal, solo la accederemos desde el listado de eventos de bateria:
+Para probar esto, vamos a agregar una pagina para mostrar detalle de los eventos de bateria. Esta pagina no tiene por que estar en la navegacion principal, solo la accederemos desde el listado de eventos de bateria.
+
+Agregar despues de la ultima pagina (id=battery) nuestra pagina de detalles:
 ```html
 <div data-role="page" id="batteryEventItem">
   <div data-role="header">
