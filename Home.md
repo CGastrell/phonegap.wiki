@@ -22,3 +22,5 @@ Programa
   1. [Plugin Dashboard](Plugin-dashboard)
 1. [Revision de Plugin Dashboard](Plugin-dashboard-review)
   1. [Paginas extra](Paginas-extra)
+  1. [ToDo](ToDo-app)
+  1. [LocalForage](Localforage)
