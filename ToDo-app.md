@@ -117,6 +117,7 @@ todo.add = function(event) {
 ```
 
 **Actualizar lista**
+
 Para actualizar la lista, primero removemos todos los elementos y los volvemos a ingresar con los valores del array (todo.list):
 ```javascript
 /** Re-crear la lista desde los valores del array */
