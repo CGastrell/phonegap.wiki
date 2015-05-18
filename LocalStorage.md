@@ -92,8 +92,4 @@ JSON.parse(textificado);
 //(ver resultado en consola)
 ```
 
-## Event Handler vs Callback
-
-## Implementar localStorage
-
-## Implementar localForage
+Como practica, [implementamos persistencia a la aplicacion ToDo](ToDo-Persistence)
