@@ -189,7 +189,7 @@ $('#index').on('pageinit', function() {
         todo.selected = $(this).data('task-id');
     });
 
-    // Asignar este metodo al evento
+    // Asignar el metodo todo.refresh_list al evento
     // "pagebeforeshow" para que sea llamado
     // siempre antes de mostrar #index
     $('#index').on('pagebeforeshow', todo.refresh_list);
