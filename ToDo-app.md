@@ -7,6 +7,34 @@ phonegap create prueba8 --id com.coderhouse.prueba8 --name "00 Prueba 8" -src te
 ```
 ## Paginas
 
+### Navegacion
+La idea del flujo de navegacion es simple:
+```
+                                      +               
+                     Paginas/vistas   |    Rutinas/codigo  
+                                      |         
+ Input para nueva   +-------------+   |               
+ tarea.             |             |   |               
+ Listado de         |    index    <-----------+       
+ tareas pendientes  |             |   |       |       
+                    +-------------+   |       |       
+                           |          |       |       
+                           |          |       |       
+ Click en una tarea +------v------+   |       |       
+ muestra pagina     |             |   |   Borrar tarea
+ confirmacion:      | confirmacion|   |   seleccionada
+ Completada /       |             |   |       |       
+ No completada      +-------------+   |       |       
+                      |        |      |       |       
+                    +-v--------v--+   |       |       
+ Mostrar un mensaje |    |        |   |       |       
+ alusivo:           |done|not done+-----------+       
+ Excelente/Ok...    |    |        |   |               
+                    +-------------+   |               
+                                      +               
+```
+Siguiendo ese flujo, nuestras paginas seran:
+
 ### Index
 Inicialmente solo mostramos un `input` y un boton `Agregar`
 ```html
@@ -30,7 +58,7 @@ Inicialmente solo mostramos un `input` y un boton `Agregar`
 ```
 
 ### Confirmacion
-Las opciones al ver una tarea sera marcarla como completada o no, de cualquier manera borraremos la tarea.
+Las opciones al ver una tarea seran marcarla como completada o no, de cualquier manera borraremos la tarea.
 ```html
 <div id="confirm" data-url="confirm" data-role="page">
   <div data-role="header">
