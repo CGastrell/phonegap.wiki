@@ -103,7 +103,7 @@ Vamos a escuchar el evento y modificar el tag `p` para mostrar el estado de la b
 
 Editar el archivo `www/js/index.js`. Agregar una funcion para recibir el evento 'batterystatus':
 ```javascript
-    $(window).on('batterystatus', function(evt){
+    window.addEventListener('batterystatus', function(evt){
       var color = evt.isPlugged ? 'green' : 'orange';
       $('#batterylevel')
         .css('color','white')
