@@ -30,20 +30,39 @@ Nuestra aplicacion se inicializa cuando se jQuery inicializa la pagina `#index`.
 // Inicializar la pagina principal
 $('#index').on('pageinit', function() {
     console.log('index.pageinit');
-    // If no list is already present, initialize it
-    if (!localStorage.todo_list) {
-        localStorage.todo_list = "[]";
-    }
-    // Load the list by parsing the JSON from localStorage
-    if(localStorage.todo_list) {
-        todo.list = JSON.parse(localStorage.todo_list);
-    }
+
+    // Crear una lista (array)
+    // Deberiamos corregir este codigo
+    // por uno que lea los datos de *localStorage*
+    todo.list = [];
     $('#add').on('click', todo.add);
     $('#task_list').on('click', 'li a', function() {
-        todo.selected = $(this).data('task');
+        todo.selected = $(this).data('task-id');
     });
-    // Refresh the list everytime the page is reloaded
+    // Actualizar la lista siempre antes de mostrar #index
     $('#index').on('pagebeforeshow', todo.refresh_list);
 });
 ```
-
+Ahora bien, ahi es cuando inicializamos, pero tambien tenemos que interceptar los cambios en la lista. Estos cambios suceden con `todo.add` y `todo.remove` y ambos llaman al metodo `refresh_list`. De esta manera siempre pasamos por `refresh_list` y es ahi donde deberiamos actualizar nuestra lista en *localStorage*:
+```javascript
+/** Re-crear la lista desde los valores del array */
+todo.refresh_list = function() {
+    var $tasks = $('#task_list'), i;
+    // Clear the existing task list
+    $tasks.empty();
+    if (todo.list.length) {
+        // Agregar encabezado
+        $tasks.append('<li data-role="list-divider">Pendientes</li>');
+        for (var i=0;i<todo.list.length;i++){
+            // Agregar cada tarea
+            var li = '<li><a data-task-id="' + i
+                    + '" href="#confirm">' + todo.list[i] + '</a></li>'
+            $tasks.append(li);
+        }
+    }
+    // guardar todo.list en localStorage.todo_list
+    
+    // actualizar el listado
+    $tasks.listview('refresh');
+};
+```
