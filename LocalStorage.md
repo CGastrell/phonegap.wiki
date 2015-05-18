@@ -92,4 +92,4 @@ JSON.parse(textificado);
 //(ver resultado en consola)
 ```
 
-Como practica, [implementamos persistencia a la aplicacion ToDo](ToDo-Persistence)
+Como practica, [implementamos persistencia a la aplicacion ToDo](ToDo-Persistente)
