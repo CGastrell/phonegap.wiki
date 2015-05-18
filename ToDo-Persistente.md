@@ -17,8 +17,8 @@ Para implementar *localStorage* debemos localizar en el codigo donde escribimos 
 A los efectos practicos, seguiremos almacenando nuestra lista en la variable `todo.list`, pero cada vez que haya un cambio, escribiremos una copia en *localStorage*.
 
 ## Inicializacion
-##### Inicializacion de paginas
-Por cada pagina que definimos, jQuery Mobile emitira un evento de *inicializacion* de esa pagina. De esta forma podemos escuchar el evento y ejecutar rutinas:
+##### Nota de inicializacion de paginas
+Por cada pagina que definimos jQuery Mobile emitira un evento de *inicializacion* de esa pagina. De esta forma podemos escuchar el evento y ejecutar rutinas:
 ```javascript
 $('#id-de-pagina').on('pageinit', function() {
 //este evento solo se dispara una vez por cada pagina
