@@ -113,23 +113,33 @@ $('#id-de-pagina').on('pageinit', function() {
 ```
 
 ## Funcionalidad
-Usaremos el archivo `www/js/todo.js`. Debemos incluirlo en `index.html`:
+Crear un archivo vacio: `www/js/todo.js`. Debemos incluirlo en `index.html` al final del `<body>`, debajo de la inclusion de `index.js`:
 ```html
+...
+<script type="text/javascript" src="js/index.js"></script>
 <script type="text/javascript" src="js/todo.js"></script>
+...
 ```
-Para el listado de tareas, por el momento, solo usaremos un array. Y para que sea mas ordenado, pondremos la funcionalidad dentro de un objeto.
+Para que sea mas ordenado, pondremos la funcionalidad dentro de un objeto.
 ```javascript
 var todo = {};
 ```
-Al objeto le agregaremos metodos y propiedades. En javascript todos los objetos son dinamicos.
+Al objeto le agregaremos un array para contener las tareas, metodos y propiedades. En javascript todos los objetos son dinamicos.
 ```javascript
 //inicializamos la lista con un array vacio
 todo.list = [];
 ```
 
-**Agregar tarea**
+El archivo completo queda asi:
+
 ```javascript
-/** Ingresar una nueva tarea */
+// Creamos un objeto
+var todo = {};
+
+// Creamos una propiedad "list" con un array vacio
+todo.list = [];
+
+/** Metodo para ingresar una nueva tarea */
 todo.add = function(event) {
     // leer el valor del input
     var task = $('input').val();
@@ -142,6 +152,61 @@ todo.add = function(event) {
     }
     event.preventDefault();
 };
+
+/** Metodo para remover la tarea seleccionada */
+todo.remove = function() {
+    // Remover el array y actualizar lista
+    todo.list.splice(todo.selected,1);
+    todo.refresh_list();
+};
+
+/** Re-crear la lista desde las tareas en el array */
+todo.refresh_list = function() {
+    var $tasks = $('#task_list'), i;
+    // Clear the existing task list
+    $tasks.empty();
+    if (todo.list.length) {
+        // Agregar encabezado
+        $tasks.append('<li data-role="list-divider">Pendientes</li>');
+        for (var i=0;i<todo.list.length;i++){
+            // Agregar cada tarea
+            var li = '<li><a data-task-id="' + i
+                    + '" href="#confirm">' + todo.list[i] + '</a></li>'
+            $tasks.append(li);
+        }
+    }
+    // actualizar el listado
+    $tasks.listview('refresh');
+};
+
+// Inicializar la pagina principal
+$('#index').on('pageinit', function() {
+    console.log('index.pageinit');
+
+    // Vaciamos el array al iniciar la pagina
+    // esto sucede solo una vez
+    todo.list = [];
+
+    // Asignamos el metodo todo.add al click de #add
+    $('#add').on('click', todo.add);
+
+    // Delegamos el evento click que suceda a cualquier
+    // <a> dentro de un <li> dentro de #task_list
+    $('#task_list').on('click', 'li a', function() {
+        todo.selected = $(this).data('task-id');
+    });
+
+    // Asignar este metodo al evento
+    // "pagebeforeshow" para que sea llamado
+    // siempre antes de mostrar #index
+    $('#index').on('pagebeforeshow', todo.refresh_list);
+});
+
+// Capturamos el evento click de los botones .remove_task
+// Estos son los que marcan completado/no completado
+$(document).on('pageinit', '#confirm', function(){
+    $('.remove_task').on('click', todo.remove);
+});
 ```
 
 **Actualizar lista**
