@@ -202,6 +202,33 @@ $(document).on('pageinit', '#confirm', function(){
 });
 ```
 
+**Agregar tarea**
+```
+/** Ingresar una nueva tarea */
+todo.add = function(event) {
+    // leer el valor del input
+    var task = $('input').val();
+    if (task) {
+        // Agregar la tarea al final del array
+        todo.list[todo.list.length] = task;
+        todo.refresh_list();
+        // Limpiar el input
+        $('input').val('');
+    }
+    event.preventDefault();
+};
+```
+
+**Remover item**
+```javascript
+/** Remover la tarea marcada como selected */
+todo.remove = function() {
+    // Remover el array y actualizar lista
+    todo.list.splice(todo.selected,1);
+    todo.refresh_list();
+};
+```
+
 **Actualizar lista**
 
 Para actualizar la lista, primero removemos todos los elementos y los volvemos a ingresar con los valores del array (todo.list):
