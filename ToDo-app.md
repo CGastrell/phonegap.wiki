@@ -103,14 +103,7 @@ Segun como cerremos una tarea mostraremos una de dos paginas:
   </div>
 </div>
 ```
-## Inicializacion de paginas
-Por cada pagina que definimos, jQuery Mobile emitira un evento de *inicializacion* de esa pagina. De esta forma podemos escuchar el evento y ejecutar rutinas:
-```javascript
-$('#id-de-pagina').on('pageinit', function() {
-//este evento solo se dispara una vez por cada pagina
-//por lo que es ideal para tareas de configuracion
-});
-```
+
 
 ## Funcionalidad
 Crear un archivo vacio: `www/js/todo.js`. Debemos incluirlo en `index.html` al final del `<body>`, debajo de la inclusion de `index.js`:
