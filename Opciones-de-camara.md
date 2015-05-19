@@ -95,7 +95,7 @@ Hasta ahora solo cambiamos el `src` de la imagen que tenemos en la aplicacion. T
 
 Modificamos el callback `onDataUrlSuccess` y cambiamos su codigo para insertar un `<img>` cada vez:
 ```javascript
-onDataUrlSuccess: function() {
+onDataUrlSuccess: function(imageData) {
   var img = $('<img />');
   img.attr('src',"data:image/jpeg;base64," + imageData);
   img.appendTo('.galeria');
