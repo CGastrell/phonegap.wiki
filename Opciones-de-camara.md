@@ -33,7 +33,7 @@ Y luego editaremos `www/js/index.js`. Necesitamos 2 modificaciones:
   * Agregar un metodo que ejecute `getPicture` con la opcion necesaria
   * Agregar un `successCallback` que, a diferencia del anterior, recibira la URI del archivo de foto.
 
-```javacript
+```javascript
   buscarFoto: function(){
     var opciones = {
       sourceType: Camera.PictureSourceType.PHOTOLIBRARY
