@@ -38,6 +38,14 @@ Si bien los callbacks son siempre los mismos, como se comporten dependera de las
     * `DATA_URL`: el callback recibira la imagen encodeada en Base64
     * `FILE_URI`: el callback recibira el URI de la imagen en el sistema de archivos del dispositivo
 
+**Nota**: si bien en Javascript no existen *constantes* se respeta la convencion de usar variables en mayusculas para denotar variables que han sido provistas por la API y no deberian cambiar su valor. En si, representas valores simples:
+```javascript
+Camera.DestinationType.DATA_URL = 0;
+Camera.DestinationType.FILE_URI = 1;
+Camera.DestinationType.NATIVE_URI = 2;
+```
+
+### Opciones
 El resto de las opciones son *legibles*, la informacion completa se encuentra en la pagina del plugin: [org.apache.cordova.camera](https://github.com/apache/cordova-plugin-camera). Estos son los valores por defecto de las opciones:
 ```javascript
 {
@@ -58,7 +66,7 @@ El resto de las opciones son *legibles*, la informacion completa se encuentra en
 ## Uso
 En la aplicacion que creamos en el directorio `prueba10` tendremos un esqueleto basico con jQuery Mobile.
 
-Por el momento solo necesitaremos una *pagina*, la cual tendra 2 botones para nuestras pruebas: *Sacar foto* y *Elegir foto*. Para esto, editaremos el archivo `www/index.html`:
+Por probar la funcionalidad usaremos una *pagina* con un boton *Sacar foto*. Para esto, editaremos el archivo `www/index.html`:
 ```html
     <div data-role="page" id="home">
       <div data-role="header">
@@ -71,7 +79,44 @@ Por el momento solo necesitaremos una *pagina*, la cual tendra 2 botones para nu
       <div data-role="footer" data-position="fixed">
         <!-- botones en el footer -->
         <a href="#" id="sacarfoto" class="ui-btn ui-icon-camera ui-btn-icon-left">Sacar foto</a>
-        <a href="#" id="elegirfoto" class="ui-btn ui-icon-grid ui-btn-icon-left">Importar foto</a>
       </div>
     </div>
 ```
+
+Luego editaremos el archivo `www/js/index.js`, donde incluiremos un objeto para contener la funcionalidad. Agregamos una variable al principio del archivo:
+```javascript
+var camara = {
+  initialize: function() {
+    camara.defaults = {
+      quality : 50,
+      destinationType : Camera.DestinationType.DATA_URL,
+      sourceType : Camera.PictureSourceType.CAMERA,
+      allowEdit : true,
+      encodingType: Camera.EncodingType.JPEG,
+      // targetWidth: 100,
+      // targetHeight: 100,
+      popoverOptions: CameraPopoverOptions,
+      saveToPhotoAlbum: false
+    };
+    $('#sacarfoto').on('click', camara.sacarFoto);
+  },
+  sacarFoto: function() {
+    navigator.camera.getPicture(camara.onDataUrlSuccess, camara.onError, camara.defaults);
+  },
+  onDataUrlSuccess: function(imageData) {
+    // cuando la camara se cierre se ejecutara esta funcion
+    // y usaremos "imageData" como src del tag <img>
+    $('img').attr('src', "data:image/jpeg;base64," + imageData);
+  },
+  onError: function(message){
+    alert('Error: ' + message);
+  }
+};
+```
+
+Correr el proyecto y verificar que el boton abra la camara y luego la foto se vea en nuestra aplicacion.
+```
+phonegap run android
+```
+
+Si todo salio bien, cuando saquemos una foto deberia verse una imagen inmensa en la aplicacion. [Continuar](Opciones-de-camara)
