@@ -54,8 +54,6 @@ El resto de las opciones son *legibles*, la informacion completa se encuentra en
   sourceType : Camera.PictureSourceType.CAMERA,
   allowEdit : true,
   encodingType: Camera.EncodingType.JPEG,
-  targetWidth: 100,
-  targetHeight: 100,
   mediaType: Camera.MediaType.PICTURE,
   correctOrientation: 
   popoverOptions: CameraPopoverOptions, //iOS only
