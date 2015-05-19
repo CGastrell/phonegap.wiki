@@ -25,3 +25,5 @@ Programa
   1. [ToDo](ToDo-app)
   1. [Persistencia](LocalStorage)
   1. [ToDo Persistente](ToDo-Persistente)
+1. [Plugin Camera](Plugin-Camera)
+  1. [App Mi Galeria](Mi-Galeria-App)
