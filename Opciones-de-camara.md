@@ -91,11 +91,13 @@ Misma rutina: un boton en el footer de `index.html`, un metodo en al cual llamar
 ```
 
 ### Mini galeria
-Hasta ahora solo cambiamos el `src` de la imagen que tenemos en la aplicacion. Ahora vamos a ir agregando fotos.
+Hasta ahora solo cambiamos el `src` de la imagen que tenemos en la aplicacion. Tambien podemos ir agregando fotos.
 
 Modificamos el callback `onDataUrlSuccess` y cambiamos su codigo para insertar un `<img>` cada vez:
 ```javascript
-var img = $('<img />');
-img.attr('src',"data:image/jpeg;base64," + imageData);
-img.appendTo('.galeria');
+onDataUrlSuccess: function() {
+  var img = $('<img />');
+  img.attr('src',"data:image/jpeg;base64," + imageData);
+  img.appendTo('.galeria');
+}
 ```
