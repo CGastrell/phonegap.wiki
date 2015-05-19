@@ -29,11 +29,16 @@ Editamos nuevamente el archivo `www/index.html` y agregamos un segundo boton:
         <a href="#" id="elegirfoto" class="ui-btn ui-icon-grid ui-btn-icon-left">Importar foto</a>
       </div>
 ```
-Y luego editaremos `www/js/index.js`. Necesitamos 2 modificaciones:
+Y luego editaremos `www/js/index.js`. Necesitamos 3 modificaciones:
   * Agregar un metodo que ejecute `getPicture` con la opcion necesaria
   * Agregar un `successCallback` que, a diferencia del anterior, recibira la URI del archivo de foto.
+  * Escuchar el evento `click` en el boton agregado `#elegirfoto` y llamar al metodo del primer punto. Esto lo haremos dentro de la funcion `initialize`.
 
 ```javascript
+  initialize: function(){
+    //...
+    $('#elegirfoto').on('click', camara.buscarFoto);
+  },
   buscarFoto: function(){
     var opciones = {
       sourceType: Camera.PictureSourceType.PHOTOLIBRARY
@@ -55,4 +60,42 @@ Editar el archivo `www/js/index.js`, agregar un nuevo metodo con las opciones:
     }
     navigator.camera.getPicture(camara.onFileUriSuccess, camara.onError, opciones);
   },
+```
+Nuevamente necesitaremos un boton extra en la aplicacion. Agregar en el footer de la pagina:
+```html
+<a href="#" id="guardarfoto" class="ui-btn ui-icon-heart ui-btn-icon-left">Guardar foto</a>
+```
+
+### Especificar ancho y alto de la imagen
+Al especificar ancho y alto, la aplicacion deberia llevarnos por un paso mas donde podremos cortar la foto.
+
+Misma rutina: un boton en el footer de `index.html`, un metodo en al cual llamaremos en `index.js` y asignar al evento `click` del boton agregado la llamada al nuevo metodo:
+
+`index.js`
+```javascript
+  //dentro de la funcion initialize:
+    $('#cropearfoto').on('click', camara.cropearFoto);
+  //
+  cropearFoto: function() {
+    var opciones = {
+      destinationType : Camera.DestinationType.DATA_URL,
+      targetWidth: 100,
+      targetHeight: 100
+    }
+    navigator.camera.getPicture(camara.onDataUrlSuccess, camara.onError, opciones);
+  },
+```
+`index.html`
+```html
+<a href="#" id="cropearfoto" class="ui-btn ui-icon-edit ui-btn-icon-left">Cropear foto</a>
+```
+
+### Mini galeria
+Hasta ahora solo cambiamos el `src` de la imagen que tenemos en la aplicacion. Ahora vamos a ir agregando fotos.
+
+Modificamos el callback `onDataUrlSuccess` y cambiamos su codigo para insertar un `<img>` cada vez:
+```javascript
+var img = $('<img />');
+img.attr('src',"data:image/jpeg;base64," + imageData);
+img.appendTo('.galeria');
 ```
