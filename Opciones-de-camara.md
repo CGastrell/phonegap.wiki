@@ -19,7 +19,7 @@ Volver a correr la aplicacion para probar este comportamiento.
 Combinando las distintas opciones de la camara podemos:
 
 ### Obtener fotos de la galeria
-Para obtener fotos de la galeria hay que llamar a `getPicture` proporcionando la opcion `destinationType: Camera.DestinationType.FILE_URI`.
+Para obtener fotos de la galeria hay que llamar a `getPicture` proporcionando la opcion `sourceType: Camera.PictureSourceType.PHOTOLIBRARY`.
 
 Editamos nuevamente el archivo `www/index.html` y agregamos un segundo boton:
 ```html
