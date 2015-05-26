@@ -15,7 +15,8 @@ cd prueba12
 phonegap plugin add org.apache.cordova.file
 ```
 
-**Nota:** En este proyecto usamos `$.Deferred()`. `Deferred` crea promesas que podemos resolver convenientemente para esperar varios eventos y disparar una unica inicializacion:
+### Preparacion
+**Nota:** En este proyecto usamos `$.Deferred()`. `Deferred` crea promesas que podemos resolver convenientemente para esperar varios eventos y disparar una unica inicializacion. Abrir el archivo `www/js/index.js`:
 ```javascript
 //creamos una promesa para el evento deviceready
 var deviceReady = $.Deferred();
@@ -85,9 +86,37 @@ var fileApi = {
 
 **SuccessHandler**:
 
-Si no hubo errores, la funcion `successHandler` se ejecutara recibiendo el *DirectoryEntry* como parametro. En este caso, almacenamos este *DirectoryEntry* dentro de `fileApi` para usarlo luego.
+Si no hubo errores, la funcion `successHandler` se ejecutara recibiendo el *DirectoryEntry* como argumento. En este caso, almacenamos el *DirectoryEntry* en `fileApi.dir` para tenerlo disponible luego.
 
 **ErrorHandler**:
 
 Si hubo errores se ejecutara la funcion que proveamos como tercer parametro y esta tendra como argumento un error que podemos verificar para guiarnos. En este caso elevamos un `alert()` como para saber que esta ocurriendo.
 
+### Lee y escribe
+Luego agregamos dos metodos a `fileApi`:
+```javascript
+// continua del codeblock anterior
+  writeTextFile: function(file, content, callback) {
+    var onFile = function(fileEntry) {
+      fileEntry.createWriter(function(fileWriter){
+        fileWriter.write(content);
+        callback && callback(content);
+      }, fileApi.onError);
+    }
+    fileApi.dir.getFile(file, {create: true}, onFile, fileApi.onError);
+  },
+  readTextFile: function(file, callback) {
+    var onFile = function(fileEntry) {
+      //convierte el fileEntry en un fileObject
+      fileEntry.file(function(fileObject){
+        var reader = new FileReader();
+        reader.onloadend = function(){
+          // console.log(this.result);
+          callback && callback(this._result);
+        }
+        reader.readAsText(fileObject);
+      });
+    }
+    fileApi.dir.getFile(file, {create:false}, onFile, fileApi.onError);
+  }
+```
