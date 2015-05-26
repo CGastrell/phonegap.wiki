@@ -111,8 +111,7 @@ Luego agregamos dos metodos a `fileApi`:
       fileEntry.file(function(fileObject){
         var reader = new FileReader();
         reader.onloadend = function(){
-          // console.log(this.result);
-          callback && callback(this._result);
+          callback && callback(this.result);
         }
         reader.readAsText(fileObject);
       });
