@@ -116,9 +116,12 @@ var camara = {
 //^^^^^^^^^^^^^^^^^^^^
 }
 ```
+**FIN DE NOTA**
+
 ----------
+
 ### Camara
-Luego tenemos este objeto que nos sirve para inicializaar la camara de manera ordenada y reusable (voy a partir el objeto en cada metodo, pero pueden seguir copiando y pegando cada bloque en orden y deberia quedar bien):
+Luego tenemos este objeto que nos sirve para inicializar la camara de manera ordenada y reusable (voy a partir el objeto en cada metodo, pero pueden seguir copiando y pegando cada bloque en orden y deberia quedar bien):
 
 **Declaracion del objeto y metodo para inicializacion**
 ```javascript
@@ -235,6 +238,70 @@ Y por ultimo esconde el loading/spinner que mostramos cuando iniciamos el proces
 
 ---------
 
+### fileApi
+El objeto que generamos para ayudarnos con la lectura y grabacion de archivos. Este lo tienen mas fresquito, asi que no voy tan detallado.
+
+```javascript
+var fileApi = {
+  initialize: function(){
+    window.resolveLocalFileSystemURL(cordova.file.externalDataDirectory, fileApi.onDir, fileApi.onError);
+
+    $('#grabarArchivo').click(function(){
+      fileApi.writeTextFile('test.txt', 'texto de prueba', function(data){
+        alert('Escribi '+data+' en test.txt');
+      });
+    });
+
+    $('#leerArchivo').click(function(){
+      fileApi.readTextFile('test.txt', function(data){
+        $('.fileContent').text('Contenido del archivo: '+data);
+      });
+    });
+  },
+  onDir: function(directoryEntry) {
+    fileApi.dir = directoryEntry;
+  },
+  onError: function(err) {
+    alert(err.code);
+  },
+  writeTextFile: function(file, content, callback) {
+    var onFile = function(fileEntry) {
+      fileEntry.createWriter(function(fileWriter){
+        fileWriter.write(content);
+        callback && callback(content);
+      }, fileApi.onError);
+    }
+    fileApi.dir.getFile(file, {create: true}, onFile, fileApi.onError);
+  },
+  readTextFile: function(file, callback) {
+    var onFile = function(fileEntry) {
+      //convierte el fileEntry en un fileObject
+      fileEntry.file(function(fileObject){
+        var reader = new FileReader();
+        reader.onloadend = function(){
+          callback && callback(this.result);
+        }
+        reader.readAsText(fileObject);
+      });
+    }
+    fileApi.dir.getFile(file, {create:false}, onFile, fileApi.onError);
+  },
+  writeJpeg: function(fileName, base64content, callback) {
+    var onFile = function(fileEntry) {
+      fileEntry.createWriter(function(fileWriter){
+        var blob = b64toBlob(base64content,'image/jpeg');
+        fileWriter.onwriteend = function(){
+          console.log(this);
+          callback && callback(fileEntry.nativeURL);
+        }
+        fileWriter.write(blob);
+      }, fileApi.onError);
+    }
+    fileApi.dir.getFile(fileName, {create: true}, onFile, fileApi.onError);
+  }
+}
+```
+
 **b64toBlob**
 ```javascript
 function b64toBlob(b64Data, contentType, sliceSize) {
@@ -265,7 +332,7 @@ Esta es la funcion que convierte el archivo codificado en *base64* a *Blob*. Deb
 
 
 ### Consigna
-Entender el codigo e implementarlo en la aplicacion. Copien y peguen, drive safe.
+Entender el codigo e implementarlo en la aplicacion. Copien y peguen, drive safe. Traten de ver las imagenes/archivos de texto a traves del explorador de windows (como para verificar).
 
 Para entretenerse:
 
