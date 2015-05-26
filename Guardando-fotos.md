@@ -1,4 +1,4 @@
-Guardar las fotos que sacamos desde la aplicacion de **Galeria** utilizando los metodos anteriores.
+Guardar las fotos que sacamos desde la aplicacion de **Galeria** utilizando los metodos anteriores. Trabajen sobre `prueba12`.
 
 ## HTML
 El archivo `index.html` queda asi (los botones que usamos para probar los archivos de texto no molestan, asi que los dejamos). No hay desafios aca.
