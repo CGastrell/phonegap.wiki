@@ -26,3 +26,7 @@
 1. [Plugin Camera](Plugin-Camera)
   1. [Opciones de camara](Opciones-de-camara)
   1. [App Mi Galeria](Mi-Galeria-App)
+1. [Revision de Galeria](Revision-galeria)
+  1. [Plugin File](Plugin-File)
+  1. [Escribir y leer texto](Escribir-y-leer-texto)
+  1. [Escribir archivos binarios](Escribir-binarios)
