@@ -43,7 +43,7 @@ $(document).on("mobileinit", function () {
 // cuando las 3 estan resuletas, inicializamos
 $.when(deviceReady, jqmReady, documentReady).then(init);
 ```
-De esta manera nos aseguramos inciar toda nuestra funcionalidad cuando las condiciones estan dadas.
+De esta manera nos aseguramos iniciar toda nuestra funcionalidad cuando las condiciones estan dadas.
 
 La funcion `init()` se ejecutara cuando todos los componentes esten listos:
 ```javascript
@@ -68,4 +68,26 @@ El objeto `camara` es el utilizamos previamente para probar la camara. En este p
 
 Luego crearemos otro objeto para inicializar la funcionalidad de la File API:
 ```javascript
+var fileApi = {
+  initialize: function(){
+    window.resolveLocalFileSystemURL(cordova.file.externalDataDirectory, fileApi.onDir, fileApi.onError);
+  },
+  onDir: function(directoryEntry) {
+    fileApi.dir = directoryEntry;
+  },
+  onError: function(err) {
+    alert(err.code);
+  },
+  // continua en el siguiente codeblock
+}
 ```
+`resolveLocalFileSystemURL(path, successHandler, errorHandler)` es un metodo que prepara el plugin. Lo que hace es saltearnos la necesidad de invocar un *FileSystem* y directamente resolver una ruta declarada como constante: `cordova.file.externalDirectory`.
+
+**SuccessHandler**:
+
+Si no hubo errores, la funcion `successHandler` se ejecutara recibiendo el *DirectoryEntry* como parametro. En este caso, almacenamos este *DirectoryEntry* dentro de `fileApi` para usarlo luego.
+
+**ErrorHandler**:
+
+Si hubo errores se ejecutara la funcion que proveamos como tercer parametro y esta tendra como argumento un error que podemos verificar para guiarnos. En este caso elevamos un `alert()` como para saber que esta ocurriendo.
+
