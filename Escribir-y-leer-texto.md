@@ -167,7 +167,7 @@ fileApi.dir.getFile(file, {create: false}, onFile, fileApi.onError);
 
 Previo a esta llamada, declaramos la funcion `onFile` para que haga de *successHandler*. Esta funcion recibe como parametro un *FileEntry*.
 
-A diferencia del *successHandler* de `writeTextFile`, con este *FileEntry* necesitamos crear un objeto *File* que, nuevamente, procesaremos con una funcion. Dentro de esta funcion creamos un *FileReader*. Al *FileReader* le asignamos una funcion para cuando *termine de leer* (evento) y luego llamamos a `FileReader.readAsText(file)`:
+A diferencia del *successHandler* de `writeTextFile`, con este *FileEntry* necesitamos crear un objeto *File* que, nuevamente, procesaremos con una funcion. Dentro de esta funcion creamos un *FileReader*. Al *FileReader* le asignamos una funcion para cuando *termine de leer* (evento *onloadend*) y luego llamamos a `FileReader.readAsText(file)`:
 ```javascript
     var onFile = function(fileEntry) {
       //convierte el fileEntry en un fileObject
