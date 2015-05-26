@@ -32,3 +32,4 @@ Programa
   1. [Plugin File](Plugin-File)
   1. [Escribir y leer texto](Escribir-y-leer-texto)
   1. [Escribir archivos binarios](Escribir-binarios)
+  1. [Guardando fotos](Guardando-fotos)
