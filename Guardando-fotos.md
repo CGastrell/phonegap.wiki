@@ -61,7 +61,7 @@ El archivo `index.html` queda asi (los botones que usamos para probar los archiv
 ```
 
 ## Codigo
-En el archivo `js/index.js` tenemos la inicializacion con *Deferred's*:
+En el archivo `js/index.js` tenemos la inicializacion con *Deferred's* (pueden ir copiando y pegando los bloques de codigo, deberian terminar armando todo el archivo):
 ```javascript
 var deviceReady = $.Deferred();
 var jqmReady = $.Deferred();
@@ -97,8 +97,8 @@ function init() {
   fileApi.initialize();
 }
 ```
-
-**NOTA**: el objeto `camara` y `fileApi` pueden ubicarse en cualquier orden en el codigo mientras mantengan la integridad del objeto:
+---------
+**NOTA**: el objeto `camara` y `fileApi` pueden ubicarse en cualquier orden en el codigo mientras mantengan la integridad del objeto (estos bloques de codigo son demostrativos, no van en el archivo `index.js`):
   * el objeto se declara como una variable: `var camara = {}`
   * el objeto puede tener metodos dentro, separados por coma:
 ```javascript
@@ -116,8 +116,9 @@ var camara = {
 //^^^^^^^^^^^^^^^^^^^^
 }
 ```
+----------
 ### Camara
-Luego tenemos este objeto que nos sirve para inicializaar la camara de manera ordenada y reusable (voy a partir el objeto en cada metodo, pero pueden copiar y pegar cada bloque en orden y deberia quedar bien):
+Luego tenemos este objeto que nos sirve para inicializaar la camara de manera ordenada y reusable (voy a partir el objeto en cada metodo, pero pueden seguir copiando y pegando cada bloque en orden y deberia quedar bien):
 
 **Declaracion del objeto y metodo para inicializacion**
 ```javascript
@@ -231,6 +232,37 @@ A este mismo `<img />` le asigna una funcion al evento `click`:
   * Navega a la pagina `#fotoView` (por codigo)
 
 Y por ultimo esconde el loading/spinner que mostramos cuando iniciamos el proceso, alla por `onDataUrlSuccess`.
+
+---------
+
+**b64toBlob**
+```javascript
+function b64toBlob(b64Data, contentType, sliceSize) {
+  contentType = contentType || '';
+  sliceSize = sliceSize || 512;
+
+  var byteCharacters = atob(b64Data);
+  var byteArrays = [];
+
+  for (var offset = 0; offset < byteCharacters.length; offset += sliceSize) {
+    var slice = byteCharacters.slice(offset, offset + sliceSize);
+
+    var byteNumbers = new Array(slice.length);
+    for (var i = 0; i < slice.length; i++) {
+        byteNumbers[i] = slice.charCodeAt(i);
+    }
+
+    var byteArray = new Uint8Array(byteNumbers);
+
+    byteArrays.push(byteArray);
+  }
+
+  var blob = new Blob(byteArrays, {type: contentType});
+  return blob;
+}
+```
+Esta es la funcion que convierte el archivo codificado en *base64* a *Blob*. Deberian tenerla al menos al final del archivo
+
 
 ### Consigna
 Entender el codigo e implementarlo en la aplicacion. Copien y peguen, drive safe.
