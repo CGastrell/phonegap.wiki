@@ -65,7 +65,7 @@ function init() {
 }
 ```
 
-El objeto `camara` es el utilizamos previamente para probar la camara. En este proyecto que les paso hay una implementacion simple pero funcional.
+El objeto `camara` es el utilizamos previamente para probar la camara. En este proyecto *template* hay una implementacion simple pero funcional. Pueden usar el que hayan hecho ustedes si quieren.
 
 Luego crearemos otro objeto para inicializar la funcionalidad de la File API:
 ```javascript
@@ -82,7 +82,7 @@ var fileApi = {
   // continua en el siguiente codeblock
 }
 ```
-`resolveLocalFileSystemURL(path, successHandler, errorHandler)` es un metodo que prepara el plugin. Lo que hace es saltearnos la necesidad de invocar un *FileSystem* y directamente resolver una ruta declarada como constante: `cordova.file.externalDirectory`.
+`resolveLocalFileSystemURL(path, successHandler, errorHandler)` es un metodo que prepara el plugin. Lo que hace es saltearnos la necesidad de invocar un *FileSystem* y directamente resolver una ruta (`cordova.file.externalDirectory`) que nos propocionara un *DirectoryEntry*.
 
 **SuccessHandler**:
 
@@ -119,4 +119,71 @@ Luego agregamos dos metodos a `fileApi`:
     }
     fileApi.dir.getFile(file, {create:false}, onFile, fileApi.onError);
   }
+```
+#### writeTextFile(fileName, content, callback)
+La funcion que generamos para escribir un archivo de texto toma estos argumentos:
+  * `fileName` - {String}: es el nombre del archivo que vamos a querer escribir. Intentaremos crear este archivo dentro del directorio `cordova.file.externalDataDirectory`
+  * `content` - {String}: es el contenido que vamos a escribir en el archivo
+  * `callback` - {Function}: una funcion a ejecutar cuando termine. En este caso no tiene mucho sentido, pero es a fines practicos
+
+Internamente, `writeTextFile` usa el *DirectoryEntry* que almacenamos al inicializar *fileApi*: *fileApi.dir*.
+```javascript
+fileApi.dir.getFile(file, {create: true}, onFile, fileApi.onError);
+```
+`getFile()` recibe estos parametros:
+  * `file` - {String}: el nombre de archivo. Lo recibe directamente del primer parametro de `writeTextFile`
+  * `{options}` - {Object}: opciones. Solo pueden ser `create` y `exclusive`. La primera indica si el archivo debe crearse de no existir. La segunda es parametro de la primera. Ver [documentacion](http://docs.phonegap.com/en/edge/cordova_file_file.md.html#Flags)
+  * `successHandler` - {Function}: funcion a ejecutar si no hay errores
+  * `errorHandler` - {Function}: funcion a ejecutar ante un error (usamos la ya declarada `fileApi.onError`)
+
+Previo a esta llamada, declaramos la funcion `onFile` para que haga de `successHandler`. Esta funcion recibe como parametro un *FileEntry*. Con este *FileEntry* crea un *FileWriter*, *fileEntry.createWriter*, y, finalmente, escribe el `content` al archivo:
+```javascript
+    var onFile = function(fileEntry) {
+      fileEntry.createWriter(function(fileWriter){
+        fileWriter.write(content);
+        callback && callback(content);
+      }, fileApi.onError);
+    }
+```
+Por ultimo, evaluamos si habiamos provisto un *callback* y, de ser asi, lo ejecutamos pasandole el contenido que queriamos guardar. Esto es, repito, a fines practicos:
+```javascript
+callback && callback(content);
+```
+
+#### readTextFile(file, callback)
+La funcion que generamos para leer el archivo de texto toma estos argumentos:
+  * `file` - {String}: es el nombre del archivo que vamos a querer leer. Intentaremos leer este archivo dentro del directorio `cordova.file.externalDataDirectory` (*fileApi.dir*)
+  * `callback` - {Function}: una funcion a ejecutar cuando termine. Al estar **leyendo** esta funcion es fundamental dado que no podemos **devolver** un valor, sino que lo proveemos a traves de una funcion (asincronica).
+
+Internamente, `readTextFile` usa el *DirectoryEntry* que almacenamos al inicializar *fileApi*: *fileApi.dir*.
+```javascript
+fileApi.dir.getFile(file, {create: false}, onFile, fileApi.onError);
+```
+`getFile()` recibe estos parametros:
+  * `file` - {String}: el nombre de archivo. Lo recibe directamente del primer parametro de `writeTextFile`
+  * `{options}` - {Object}: opciones. Solo pueden ser `create` y `exclusive`. La primera indica si el archivo debe crearse de no existir. La segunda es parametro de la primera. Ver [documentacion](http://docs.phonegap.com/en/edge/cordova_file_file.md.html#Flags)
+  * `successHandler` - {Function}: funcion a ejecutar si no hay errores
+  * `errorHandler` - {Function}: funcion a ejecutar ante un error (usamos la ya declarada `fileApi.onError`)
+
+Previo a esta llamada, declaramos la funcion `onFile` para que haga de *successHandler*. Esta funcion recibe como parametro un *FileEntry*.
+
+A diferencia del *successHandler* de `writeTextFile`, con este *FileEntry* necesitamos crear un objeto *File* que, nuevamente, procesaremos con una funcion. Dentro de esta funcion creamos un *FileReader*. Al *FileReader* le asignamos una funcion para cuando *termine de leer* (evento) y luego llamamos a `FileReader.readAsText(file)`:
+```javascript
+    var onFile = function(fileEntry) {
+      //convierte el fileEntry en un fileObject
+      fileEntry.file(function(fileObject){
+        var reader = new FileReader();
+        reader.onloadend = function(){
+          // console.log(this.result);
+          callback && callback(this.result);
+        }
+        reader.readAsText(fileObject);
+      });
+    }
+    fileApi.dir.getFile(file, {create:false}, onFile, fileApi.onError);
+
+```
+Por ultimo, evaluamos si habiamos provisto un *callback* y, de ser asi, lo ejecutamos pasandole el contenido leido del archivo:
+```javascript
+callback && callback(this.result);
 ```
