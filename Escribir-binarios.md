@@ -64,4 +64,4 @@ callback && callback(fileEntry.nativeURL);
 ```
 
 ### Galeria
-Por ultimo, restaria agregar esta funcionalidad en la galeria :)
+Por ultimo, restaria agregar [esta funcionalidad en la galeria :)](Guardando-fotos)
