@@ -33,3 +33,6 @@ Programa
   1. [Escribir y leer texto](Escribir-y-leer-texto)
   1. [Escribir archivos binarios](Escribir-binarios)
   1. [Guardando fotos](Guardando-fotos)
+1. [Debugger: weinre](Debugger-weinre)
+  1. [Inspeccionar con weinre](Inspeccionar-con-weinre)
+  1. next
