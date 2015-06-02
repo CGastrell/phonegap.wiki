@@ -15,6 +15,9 @@ Abrimos otra ventana para correr weinre corriendo `cmd`, averiguamos nuestra *IP
 ```
 weinre --boundHost DIRECCION_IP
 ```
+En este momento ya podemos ver la interfaz de `weinre`. Abrir el navegador y apuntar a:
+
+http://DIRECCION_IP:8080/client/#anonymous
 
 ## Incluir script
 Incluimos el script como vimos anteriormente. Editamos el archivo `index.html` y agregamos el script en el `<head>` (solo la 3er linea, las anteriores son para saber donde ubicarla) cambiando *DIRECCION_IP* por la direccion que hayan obtenido de su maquina:
@@ -24,7 +27,15 @@ Incluimos el script como vimos anteriormente. Editamos el archivo `index.html` y
 <script src="http://DIRECCION_IP:8080/target/target-script-min.js#anonymous"></script>
 ```
 
-## Pruebas
+## console.log()
 Modificamos el codigo para escribir a la consola. En este caso, la consola sera el inspector de `weinre`. Editamos el archivo `js/index.js` y agregamos llamadas a `console.log()`:
 ```javascript
 ```
+
+## Correr la aplicacion
+Corremos la aplicacion:
+```
+phonegap run android
+```
+
+Y volvemos al navegador donde tenemos la interfaz de `weinre`. Una vez que la aplicacion arranque deberiamos verla en la interfaz de `weinre`. Necesitamos **activar** la conexion para poder interactuar con ella.
