@@ -1,9 +1,9 @@
+**Nota** con la ultima version de phonegap/cordova se necesita actualizar el android-sdk a API level 22. 
+
 # Phonegap Developer App
 *Phonegap Developer App* brinda la capacidad de correr nuestra aplicacion de manera remota. Esto funciona en 2 pasos:
   * `phonegap serve`: este comando genera un pequeño servidor que respondera con la aplicacion que se encuentre en el directorio actual
   * `Phonegap Developer App`: al abrirla nos pregunta a donde conectarse para correr la aplicacion. Le indicamos la direccion IP de nuestra PC
-
-**Nota** con la ultima version de phonegap/cordova se necesita actualizar el android-sdk a API level 22. 
 
 De esta manera *phonegap* compila la aplicacion donde estemos ejecutando `phonegap serve` y la sube/inyecta a la *Phonegap Developer App*.
 
