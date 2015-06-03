@@ -28,9 +28,28 @@ Incluimos el script como vimos anteriormente. Editamos el archivo `index.html` y
 ```
 
 ## console.log()
-Modificamos el codigo para escribir a la consola. En este caso, la consola sera el inspector de `weinre`. Editamos el archivo `js/index.js` y agregamos llamadas a `console.log()`:
+Modificamos el codigo para escribir a la consola. En este caso, la consola sera el inspector de `weinre`. Editamos el archivo `js/index.js` y agregamos llamadas a `console.log()`.:
 ```javascript
+//...
+function init() {
+  //para saber cuando se ejecuta init
+  console.log('init');
+
+  // Configuracion de JQM para phonegap
+  //...
+  //...
+var fileApi = {
+  initialize: function(){
+    console.log('Inicializando fileApi');
+    window.resolveLocal...
+    //...
+var camara = {
+  initialize: function() {
+    console.log('Inicializando camara...');
+    if(localStorage.galeria) {
+    //...
 ```
+
 
 ## Correr la aplicacion
 Corremos la aplicacion:
@@ -38,4 +57,13 @@ Corremos la aplicacion:
 phonegap run android
 ```
 
-Y volvemos al navegador donde tenemos la interfaz de `weinre`. Una vez que la aplicacion arranque deberiamos verla en la interfaz de `weinre`. Necesitamos **activar** la conexion para poder interactuar con ella.
+Y volvemos al navegador donde tenemos la interfaz de `weinre`. Una vez que la aplicacion arranque deberiamos ver la conexion en la interfaz de `weinre`.
+
+`weinre` soporta multiples conexiones pero solo podemos interactuar con ellas de una a la vez. La conexion activa en la interfaz de `weinre` es la que figura de color verde. Por defecto `weinre` activara una conexion si es la unica, pero en el caso que no sea asi (la conexion permanece en negro), hacemos click sobre la conexion y esta se activara poniendose en verde.
+
+Una vez que hayamos hecho esto podemos navegar las pestañas de `weinre` para obtener informacion de nuestra aplicacion: *Elements*, *Resources*, *Network*, *Timeline* y *Console*
+
+En *Console* deberian aparecer los mensajes que agregamos en el codigo.
+
+## Pruebas en consola
+La consola no solo nos da los mensajes que pedimos, nos permite ejecutar codigo de manera inmediata. Poder ejecutar codigo nos dara la ventaja de no tener que compilar la aplicacion una y otra vez. Ademas nos mostrara cuando tengamos un error y, con suerte, nos indicara en que lugar del codigo esta el error.
