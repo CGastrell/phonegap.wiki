@@ -35,4 +35,5 @@ Programa
   1. [Guardando fotos](Guardando-fotos)
 1. [Debugger: weinre](Debugger-weinre)
   1. [Inspeccionar con weinre](Inspeccionar-con-weinre)
-  1. next
+  1. [Phonegap Developer App](Phonegap-Developer-App)
+  1. [Refactor de apps](Refactor-de-apps)
