@@ -40,3 +40,5 @@ Ademas, la instancia de *Media* tiene estas propiedades *solo lectura* (en reali
   * `position`: La posicion del *cursor* en el archivo de audio, en segundos.
     * No se actualiza automaticamente durante la reproduccion del archivo, hay que llamar a `getCurrentPosition()` para actualizar.
   * `duration`: la duracion del archivo de audio, en segundos.
+
+Para ver cada uno de los metodos y propiedades, [hagamos un ejercicio](Pruebas-media)
