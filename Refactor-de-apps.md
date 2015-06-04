@@ -6,6 +6,8 @@ Para probar la utilidad del debugger vamos a utilizar plugins que ya vimos:
 Y vamos a ver informacion de conectividad con el plugin:
   * org.apache.cordova.network-information
 
+Referencia: http://docs.phonegap.com/en/edge/cordova_connection_connection.md.html
+
 ## Crear proyecto
 Creamos un proyecto nuevo `prueba14` clonando templates\jqm, el cual ya tiene incluido jQuery y jQuery Mobile (los necesitaremos mas adelante):
 ```
