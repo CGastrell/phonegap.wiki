@@ -81,18 +81,18 @@ Establece el nivel de volumen al reproducir el archivo de audio. Teoricamente es
 ## Grabacion de audio
 Grabar audio no es tan simple como reproducirlo. Por defecto el plugin *Media* toma de referencia el directorio raiz del almacenamiento externo (`sdcard`). Esto **no esta documentado** en la pagina del plugin.
 
-### startRecording() / stopRecording()
+### startRecordg() / stopRecord()
 Para comenzar a grabar debemos instanciar un nuevo *Media*:
 ```javascript
 var rec = new Media('rec1.mp3');
 ```
 Si este archivo no existe el plugin lo creara, y de existir lo abrira.
 
-Para comenzar a grabar usamos `startRecording()`:
+Para comenzar a grabar usamos `startRecord()`:
 ```javascript
-rec.startRecording();
+rec.startRecord();
 ```
-Cuando finalicemos, usaremos `stopRecording()` para detener y guardar el archivo. El archivo se guarda en referencia al raiz del almacenamiento externo. El raiz del almacenamiento externo es una de las rutas que nos ofrece el plugin *File*: `cordova.file.externalRootDirectory`.
+Cuando finalicemos, usaremos `stopRecord()` para detener y guardar el archivo. El archivo se guarda en referencia al raiz del almacenamiento externo. El raiz del almacenamiento externo es una de las rutas que nos ofrece el plugin *File*: `cordova.file.externalRootDirectory`.
 
 Para abrir el archivo habra que invocar otra instancia de *Media* de esta manera:
 ```javascript
