@@ -2,10 +2,7 @@ Pruebas de audio
 
 ## Proyecto
 
-Creamos un proyecto nuevo `prueba15` clonando `templates\jqm`, el cual ya tiene incluido *jQuery* y *jQuery Mobile*:
-```
-phonegap create prueba15 --id com.coderhouse.prueba15 --name "00 Prueba 15" -src templates\jqm
-```
+Continuaremos usando el proyecto `prueba14`
 
 ## Plugin(s)
 
