@@ -15,6 +15,15 @@ cd prueba15
 phonegap plugin add org.apache.cordova.media
 ```
 
+**Nota** en algunos casos donde la conectividad es restringida, la dependencia del plugin puede fallar. Verificar que esten los 2 plugins instalados ejecutando:
+```
+phonegap plugin list
+```
+y de no listarse `org.apache.cordova.file`, agregarlo manualmente:
+```
+phonegap plugin add org.apache.cordova.file
+```
+
 ## Archivo de prueba
 Copiar `intro.mp3` del directorio `resources` al directorio `www` del nuevo proyecto:
 ```
