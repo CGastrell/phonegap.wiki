@@ -64,4 +64,40 @@ Para reproducir audio usamos `media.play()`:
 m.play();
 ```
 
-En cuanto escuchemos sonido (verificar volumen) podemos ejecutar `m.pause()` o `m.stop()`.
+En cuanto escuchemos sonido (verificar volumen) podemos ejecutar `m.pause()` o `m.stop()` con sus obvias consecuencias.
+
+### seekTo(ms)
+`media.seekTo()` nos permite cambiar la posicion del puntero de reproduccion. El parametro que recibe es en **milisegundos**
+
+### getDuration()
+Devuelve la duracion del archivo de audio en **segundos**
+
+### getCurrentPosition(callback, error)
+`getCurrentPosition()` es asincronica, por lo que debemos pasarle una funcion donde nos informara la posicion en **segundos**
+
+### setVolume()
+Establece el nivel de volumen al reproducir el archivo de audio. Teoricamente es **solo** para el archivo de audio y el resto de los niveles de volumen del dispositivo permanecen sin modificarse (test)
+
+## Grabacion de audio
+Grabar audio no es tan simple como reproducirlo. Por defecto el plugin *Media* toma de referencia el directorio raiz del almacenamiento externo (`sdcard`). Esto **no esta documentado** en la pagina del plugin.
+
+### startRecording() / stopRecording()
+Para comenzar a grabar debemos instanciar un nuevo *Media*:
+```javascript
+var rec = new Media('rec1.mp3');
+```
+Si este archivo no existe el plugin lo creara, y de existir lo abrira.
+
+Para comenzar a grabar usamos `startRecording()`:
+```javascript
+rec.startRecording();
+```
+Cuando finalicemos, usaremos `stopRecording()` para detener y guardar el archivo. El archivo se guarda en referencia al raiz del almacenamiento externo. El raiz del almacenamiento externo es una de las rutas que nos ofrece el plugin *File*: `cordova.file.externalRootDirectory`.
+
+Para abrir el archivo habra que invocar otra instancia de *Media* de esta manera:
+```javascript
+var audio = new Media(cordova.file.externalRootDirectory + 'rec1.mp3');
+audio.play();
+```
+
+En el [siguiente ejemplo](Audio-progress) usaremos un slider para mostrar el progreso del archivo de audio
