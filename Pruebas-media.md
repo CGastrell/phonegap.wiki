@@ -22,10 +22,15 @@ copy ..\resources\intro.mp3 www\
 ```
 
 ## Debugger + Plugin
-Agregamos la llamada al script de debugger en el '<head>' del archivo `index.html`:
+Agregamos la llamada al script de debugger en el `<head>` del archivo `index.html`:
 ```html
 <script src="http://DIRECCION_IP:8080/target/target-script-min.js#anonymous"></script>
 ```
+y arrancamos `weinre`:
+```
+weinre --boundHost -all-
+```
+
 Como la idea es probar el debugger y en el mismo proceso ver la funcionalidad del plugin, por el momento no vamos a agregar ningun contenido al HTML. Ejecutamos el proyecto y seguimos desde la consola.
 
 ```
