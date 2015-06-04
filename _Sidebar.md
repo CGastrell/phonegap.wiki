@@ -37,3 +37,4 @@
   1. [Refactor de apps](Refactor-de-apps)
   1. [Plugin Media](Plugin-media)
   1. [Pruebas con audio](Pruebas-media)
+  1. [Control y monitoreo de audio](Audio-progress)
