@@ -42,3 +42,26 @@ Como la idea es probar el debugger y en el mismo proceso ver la funcionalidad de
 ```
 phonegap run android
 ```
+
+Una vez que haya arrancado la aplicacion, iremos a la consola de `weinre`: http://localhost:8080/client/#anonymous
+
+Ahora generaremos 3 funciones en la consola que usaremos con las llamadas a *Media*:
+```javascript
+ok = function(){console.log('success');console.log(arguments);}
+err = function(){console.log('error');console.log(arguments);}
+onStatus = function(){console.log('Status change');console.log(arguments);}
+```
+Estas 3 funciones representan *callbacks* que le pasaremos a la instancia de *Media*
+
+Por ultimo instanciamos *Media* de esta manera:
+```javascript
+var m = new Media('/android_asset/www/intro.mp3', ok, err, onStatus);
+```
+
+## Reproduccion de audio
+Para reproducir audio usamos `media.play()`:
+```javascript
+m.play();
+```
+
+En cuanto escuchemos sonido (verificar volumen) podemos ejecutar `m.pause()` o `m.stop()`.
