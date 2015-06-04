@@ -37,3 +37,5 @@ Programa
   1. [Inspeccionar con weinre](Inspeccionar-con-weinre)
   1. [Phonegap Developer App](Phonegap-Developer-App)
   1. [Refactor de apps](Refactor-de-apps)
+  1. [Plugin Media](Plugin-media)
+  1. [Pruebas con audio](Pruebas-media)
