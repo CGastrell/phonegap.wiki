@@ -1,5 +1,7 @@
 # org.apache.cordova.media
 
+Referencias: http://docs.phonegap.com/en/edge/cordova_media_media.md.html
+
 El plugin *Media* permite escuchar y grabar archivos de audio. La funcionalidad esta dada a traves de una clase `Media`:
 ```javascript
 var media = new Media(archivoDeAudio, mediaSuccess, [mediaError], [mediaStatus]);
