@@ -7,9 +7,9 @@ Y vamos a ver informacion de conectividad con el plugin:
   * org.apache.cordova.network-information
 
 ## Crear proyecto
-Creamos el proyecto `prueba14` e instalamos los plugins:
+Creamos un proyecto nuevo `prueba14` clonando templates\jqm, el cual ya tiene incluido jQuery y jQuery Mobile (los necesitaremos mas adelante):
 ```
-phonegap create prueba14 --id com.coderhouse.prueba14 --name "00 Prueba 14"
+phonegap create prueba14 --id com.coderhouse.prueba14 --name "00 Prueba 14" -src templates\jqm
 cd prueba 14
 phonegap plugin add org.apache.cordova.device
 phonegap plugin add org.apache.cordova.vibration
