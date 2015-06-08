@@ -1,4 +1,4 @@
-Continuando con el ejercicio anterior usaremos un [slider de jQuery Mobile](https://api.jquerymobile.com/slider/).
+Continuando con el ejercicio anterior
 
 ## Html
 Modifiquemos el archivo `index.html` para que tenga este boton:
