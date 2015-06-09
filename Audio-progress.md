@@ -1,10 +1,24 @@
-Continuando con el ejercicio anterior
+Continuando con el ejercicio anterior, ahora el objetivo sera crear una mini interfaz de usuario para reproducir el archivo de audio y poder ver su duracion y en que *segundo* se encuentra.
 
 ## Html
-Modifiquemos el archivo `index.html` para que tenga este boton:
+En el `HTML` necesitaremos 2 botones: play y pausa. Tambien necesitaremos 2 lugares donde mostrar texto: tiempo de reproduccion actual y duracion total del archivo.
+
+
+Modifiquemos el archivo `index.html` para agregar, dentro del `div data-role="content"`, un tag `<p>` con 2 `<span>` dentro. Para poder identificarlos luego le daremos `id`s a los `<span>`:
+```html
+<div data-role="content">
+  <p>
+    <span id="currentTime">0</span> / <span id="totalTime">0</span>
+  </p>
+</div>
+```
+
+Debajo de estos `<span>` colocaremos 2 botones:
 ```html
 <a href="#" id="play" class="ui-btn ui-btn-b ui-icon-audio ui-btn-icon-right">Play()</a>
+<a href="#" id="play" class="ui-btn ui-btn-b ui-icon-delete ui-btn-icon-right">Pausa()</a>
 ```
+
 
 El script para el debugger ya deberia estar incluido, verificar.
 
