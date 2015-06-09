@@ -113,25 +113,10 @@ Eso nos deja con un caso simple. Probemoslo y controlemos con el debugger que to
 -----------------
 
 
-## Play y Pausa
-Vamos a darle un poco mas de funcionalidad al boton. Obviamente queremos poder pausar si queremos.
-Ahora necesitamos que al apretar el boton podamos saber si ya estamos reproduciendo el archivo o no. La funcion del boton queda algo asi:
-```javascript
-$('#play').on('click', function(e) {
-  e.preventDefault();
-  if(!mediaApi.isPlaying) {
-    $(this).text('Pause()')
-      .removeClass('ui-icon-audio')
-      .addClass('ui-icon-forbidden');
-    mediaApi.playDemo();
-  }else{
-    $(this).text('Play()')
-      .removeClass('ui-icon-forbidden')
-      .addClass('ui-icon-audio');
-    mediaApi.stopDemo();
-  }
-});
-```
+## Play, Pausa, Play, Pausa...
+Como tenemos el codigo hasta ahora solo hemos dado funcionalidad de play y pausa a traves de los botones. Si queremos poder controlar ciertos aspectos de la reproduccion de audio vamos a encapsular esos comandos en funciones propias: `mediaApi.play()` y `mediaApi.pausa()`.
+
+
 
 Ahora sabemos que necesitamos 2 funciones mas: `mediaApi.playDemo()` y `mediaApi.stopDemo()`. Por que? Porque tenemos que controlar la variable `isPlaying` que agregamos para poder saber que hacer con el boton. Agregamos las funciones:
 ```javascript
