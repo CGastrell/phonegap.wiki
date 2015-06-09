@@ -110,6 +110,8 @@ En el codigo tenemos 3 handlers: `mediaApi.onSuccess`, `mediaApi.onStatus` y `me
 
 Eso nos deja con un caso simple. Probemoslo y controlemos con el debugger que todo este en orden.
 
+A continuacion veremos como encapsular las llamadas de play y pausa para poder ejecutar otras instrucciones: [Encapsular comandos](Encapsular-comandos)
+
 -----------------
 
 
