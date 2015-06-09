@@ -100,4 +100,4 @@ var audio = new Media(cordova.file.externalRootDirectory + 'rec1.mp3');
 audio.play();
 ```
 
-En el [siguiente ejemplo](Audio-progress) usaremos un slider para mostrar el progreso del archivo de audio
+En el [siguiente ejemplo](Audio-progress) monitorearemos el progreso del archivo de audio
