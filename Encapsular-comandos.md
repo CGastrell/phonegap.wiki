@@ -71,14 +71,15 @@ Si el parametro es menor que 0 (cero) significa que el archivo ya no esta reprod
 
 Una vez que configuramos todo esto, finalmente indicamos al archivo de audio que debe reproducirse: `mediaApi.audio.play()`
 
-
+### Pausa
+Ahora que tenemos la funcionalidad en el metodo `play()` debemos actualizar la funcion del boton de `pausa`:
 ```javascript
 $('#pausa').click(function(e){
   e.preventDefault();
   mediaApi.pausa();
 });
 ```
-
+Y agregar el metodo `mediaApi.pausa()` cancelando todo lo hecho en el metodo `play()`:
 ```javascript
   pausa: function() {
     if(!mediaApi.isPlaying) {
@@ -89,8 +90,9 @@ $('#pausa').click(function(e){
     mediaApi.audio.pause();
   },
 ```
+En la inversa de `play()`, si `mediaApi.isPlaying` NO evalua a `true` cancelamos la funcion con `return`. Luego limpiamos el intervalo (recuerdan que lo asignamos a `mediaApi.interval`?), asignammos `mediaApi.isPlaying = false` y pausamos el archivo de audio.
 
-
+-------------------
 
 *No se olviden las comas*
 
