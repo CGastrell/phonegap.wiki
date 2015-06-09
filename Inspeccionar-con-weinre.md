@@ -2,7 +2,7 @@
 Usaremos el ultimo ejercicio para crear uno nuevo:
 ```
 phonegap create prueba13 --id com.coderhouse.prueba13 --name "00 Prueba 13" -src prueba12
-cd prueba12
+cd prueba13
 ```
 En ese ejercicio usamos el plugin de *camera* y *file*, instalamos para poder ejecutar correctamente la aplicacion:
 ```
