@@ -13,12 +13,20 @@ Modifiquemos el archivo `index.html` para agregar, dentro del `div data-role="co
 </div>
 ```
 
-Debajo de estos `<span>` colocaremos 2 botones:
+Debajo del `<p>` (el que contiene los `<span>`) colocaremos 2 botones:
 ```html
 <a href="#" id="play" class="ui-btn ui-btn-b ui-icon-audio ui-btn-icon-right">Play()</a>
 <a href="#" id="play" class="ui-btn ui-btn-b ui-icon-delete ui-btn-icon-right">Pausa()</a>
 ```
 
+Modelo terminado:
+```html
+<p>
+  <span id="currentTime"></span> / <span id="totalTime"></span>
+</p>
+<a href="#" id="play" class="ui-btn ui-btn-b ui-icon-audio ui-btn-icon-top">Play()</a>
+<a href="#" id="pausa" class="ui-btn ui-btn-b ui-icon-delete ui-btn-icon-top">Pausa()</a>
+```
 
 El script para el debugger ya deberia estar incluido, verificar.
 
@@ -34,20 +42,25 @@ En el archivo `js/index.js` ya tenemos la rutina de inicializacion en la funcion
 ```javascript
 var mediaApi = {
   initialize: function() {
-    //asignamos la instancia a mediaApi.demo
-    mediaApi.demo = new Media('/android_asset/www/intro.mp3', mediaApi.onSuccess, mediaApi.onError, mediaApi.onStatus);
+    //asignamos una instancia de Media a mediaApi.audio
+    mediaApi.audio = new Media('/android_asset/www/intro.mp3', mediaApi.onSuccess, mediaApi.onError, mediaApi.onStatus);
 
-    //asignamos la funcion al boton
+    //inicializacion de botones
     $('#play').on('click', function(e) {
       console.log('play button clicked');
       e.preventDefault();
-      mediaApi.demo.play();
+      mediaApi.audio.play();
+    });
+    $('#pausa').on('click', function(e) {
+      console.log('play button clicked');
+      e.preventDefault();
+      mediaApi.audio.pause();
     });
   },
   //a partir de aca son los handlers/calllbacks
   //de success, status y error.
   onSuccess: function(){
-    console.log('success');
+    console.log('media success handler');
   },
   onStatus: function(status) {
     switch(status) {
