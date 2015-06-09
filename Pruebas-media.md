@@ -8,7 +8,7 @@ Continuaremos usando el proyecto `prueba14`
 
 Instalamos el plugin `org.apache.cordova.media`, el cual tiene una dependencia interna del plugin `org.apache.cordova.file` y se instalara automaticamente.
 ```
-cd prueba15
+cd prueba14
 phonegap plugin add org.apache.cordova.media
 ```
 
