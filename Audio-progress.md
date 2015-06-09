@@ -56,6 +56,13 @@ var mediaApi = {
       e.preventDefault();
       mediaApi.audio.pause();
     });
+
+    //inicializacion de indicadores de tiempo
+    mediaApi.currentTime = $('#currentTime').text(0);
+    mediaApi.totalTime = $('#totalTime').text(mediaApi.audio.getDuration());
+
+    //inicializacion de estado de reproduccion
+    mediaApi.isPlaying = false;
   },
   //a partir de aca son los handlers/calllbacks
   //de success, status y error.
@@ -111,4 +118,3 @@ En el codigo tenemos 3 handlers: `mediaApi.onSuccess`, `mediaApi.onStatus` y `me
 Eso nos deja con un caso simple. Probemoslo y controlemos con el debugger que todo este en orden.
 
 A continuacion veremos como encapsular las llamadas de play y pausa para poder ejecutar otras instrucciones: [Encapsular comandos](Encapsular-comandos)
-
