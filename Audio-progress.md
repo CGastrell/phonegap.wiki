@@ -84,7 +84,34 @@ var mediaApi = {
 }
 ```
 
+### Handlers
+En el codigo tenemos 3 handlers: `mediaApi.onSuccess`, `mediaApi.onStatus` y `mediaApi.onError`. `onSuccess` se supone que se ejecuta cuando el archivo de audio se carga, indicando si hubo algun error o no. Actualmente, basandonos en este ejercicio, vemos que nunca se ejecuta.
+
+`onError` se ejecutara cuando exista algun error, y lo unico que estamos haciendo al respecto es mostrar en la consola cual fue el error.
+
+`onStatus` se ejecuta cada vez que el archivo *Media* cambia de estado segun las variables que nos proporciona el plugin. La funcion recibe el estado al cual se ha pasado en forma de un numero entero. Gracias a la documentacion sabemos que representan cada uno de estos numeros, entonces hacemos un `switch` en base al estado y escribimos a la consola correspondientemente:
+```javascript
+  onStatus: function(status) {
+    switch(status) {
+      case Media.MEDIA_NONE: console.log('Status change: idle');
+      break;
+      case Media.MEDIA_STARTING: console.log('Status change: starting');
+      break;
+      case Media.MEDIA_RUNNING: console.log('Status change: running');
+      break;
+      case Media.MEDIA_PAUSED: console.log('Status change: paused');
+      break;
+      case Media.MEDIA_STOPPED: console.log('Status change: stopped');
+      break;
+      default: console.log('unknown status');
+    }
+  },
+```
+
 Eso nos deja con un caso simple. Probemoslo y controlemos con el debugger que todo este en orden.
+
+-----------------
+
 
 ## Play y Pausa
 Vamos a darle un poco mas de funcionalidad al boton. Obviamente queremos poder pausar si queremos.
