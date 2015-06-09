@@ -92,38 +92,7 @@ Y agregar el metodo `mediaApi.pausa()` cancelando todo lo hecho en el metodo `pl
 ```
 En la inversa de `play()`, si `mediaApi.isPlaying` NO evalua a `true` cancelamos la funcion con `return`. Luego limpiamos el intervalo (recuerdan que lo asignamos a `mediaApi.interval`?), asignammos `mediaApi.isPlaying = false` y pausamos el archivo de audio.
 
--------------------
 
-*No se olviden las comas*
+A esta altura ya deberiamos tener algo presentable. Eso o no anda nada. Probemos.
 
-A esta altura ya deberiamos tener algo presentable. Eso o no anda nada.
-
-## Timer
-Por ultimo queremos ver un timer con el segundero del tiempo de reproduccion. El plugin *Media* lamentablemente no maneja eventos, los cuales podriamos usar para accionar en consecuencia. Eso nos obliga a tener que *preguntar* por intervalos a nuestro archivo demo en que posicion estamos: `getCurrentPosition()`.
-
-Primero el intervalo. `setInterval()` sirve perfecto a estos casos donde vamos a realizar una tarea repetitiva hasta que no la necesitemos mas. El primer parametro de `setInterval` es la funcion que vamos a ejecutar en cada intervalo. El segundo es, propiamente, el intervalo expresado en milisegundos.
-
-Entonces las funciones de `playDemo` y `stopDemo` quedan asi:
-```javascript
-  stopDemo: function() {
-    //cuando detengo la reproduccion
-    //no necesito actualizar mas, limpio
-    //el intervalo para q no siga ejecutando
-    clearInterval(mediaApi.interval);
-    mediaApi.isPlaying = false;
-    mediaApi.demo.pause();
-  },
-  playDemo: function() {
-    mediaApi.interval = setInterval(function(){
-      mediaApi.demo.getCurrentPosition(function(t){
-        if(t < 0 && mediaApi.interval) {
-          clearInterval(mediaApi.interval);
-          return;
-        }
-        $('h3').text( ((t * 100) << 0) / 100 );
-      })
-    },40);
-    mediaApi.isPlaying = true;
-    mediaApi.demo.play();
-  }
-```
+A continuacion vamos a resolver algunos problemas heredados del plugin. [Hack time!](Hacking-media-plugin)
