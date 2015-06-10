@@ -67,7 +67,7 @@ var mediaApi = {
   //a partir de aca son los handlers/calllbacks
   //de success, status y error.
   onSuccess: function(){
-    console.log('media success handler');
+    console.log('audio file has stopped/ended/stopped recording');
   },
   onStatus: function(status) {
     switch(status) {
@@ -92,7 +92,12 @@ var mediaApi = {
 ```
 
 ### Handlers
-En el codigo tenemos 3 handlers: `mediaApi.onSuccess`, `mediaApi.onStatus` y `mediaApi.onError`. `onSuccess` se supone que se ejecuta cuando el archivo de audio se carga, indicando si hubo algun error o no. Actualmente, basandonos en este ejercicio, vemos que nunca se ejecuta.
+En el codigo tenemos 3 handlers: `mediaApi.onSuccess`, `mediaApi.onStatus` y `mediaApi.onError`.
+
+`onSuccess` se ejecuta cuando el archivo de audio:
+  * termina su reproduccion
+  * se detiene a traves del comando `stop()`
+  * detiene la grabacion (en caso de estar grabando) a traves del comando `stopRecord()`
 
 `onError` se ejecutara cuando exista algun error, y lo unico que estamos haciendo al respecto es mostrar en la consola cual fue el error.
 
