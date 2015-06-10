@@ -10,10 +10,10 @@ mediaApi.currentTime.text( ((t * 100) << 0) / 100 );
 ```
 4.153974103701343
 ```
-pero esto no es eficiente para mostrar, nadie va a necesitar una precision de *femptosegundo* (15 decimales o 10 elevado a la -15). Tambien podria suceder que, por azar del destino, nuestro archivo este clavado en 3 segundos, pero esta linea de codigo se encarga de cualquiera de las situaciones dejando solo 2 decimales. Entonces:
+pero esto no es eficiente para mostrar, nadie va a necesitar una precision de *femptosegundo*. Tambien podria suceder que, por azar del destino, nuestro archivo este clavado en 3 segundos. Este codigo se encarga de cualquiera de las situaciones dejando solo 2 decimales de esta manera:
 
   * tomamos el valor, ej: `t = 4.153974103701343`
-  * multiplicamos por 100 (2 decimales): `t * 100 = 415.397410370134300`
+  * multiplicamos por 100 (2 decimales): `t * 100 = 415.3974103701343`
   * redondeamos este valor eliminando efectivamente todos los decimales: `(t * 100) << 0 = 415`
   * y por ultimo dividimos por 100 nuevamente: `((t * 100) << 0) / 100 = 4.15`
 
@@ -21,6 +21,7 @@ pero esto no es eficiente para mostrar, nadie va a necesitar una precision de *f
 ```javascript
 mediaApi.currentTime.text( parseInt(t * 100) / 100 );
 ```
+pero el funcionamiento es el mismo.
 
 **Nota 2**: los parentesis estan, al igual que en matematicas, para delimitar la operacion y darle prioridad de resolucion. En una operacion `2 + 3 * 4` sabemos que primero se resolvera la multiplicacion y luego la suma, porque es una regla establecida. En nuestro caso estamos ejecutando una operacion que no esta reglamentada, entonces ubicamos parentesis para asegurarnos este orden de resolucion: siempre se resuelven los parentesis internos primero.
 
