@@ -54,6 +54,7 @@ Y en `mediaApi` agregamos el metodo `play()`:
         if(t < 0 && mediaApi.interval) {
           console.log('audio playback reached end of file');
           clearInterval(mediaApi.interval);
+          mediaApi.audio.stop(); //<-- reset cuando termina
           return;
         }
         mediaApi.currentTime.text( ((t * 100) << 0) / 100 );
