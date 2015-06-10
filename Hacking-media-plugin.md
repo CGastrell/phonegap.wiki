@@ -82,4 +82,4 @@ Y cambiamos nuestra funcion de inicializacion:
     mediaApi.load('/android_asset/www/intro.mp3');
   },
 ```
-Probemos!
+Probemos esto y luego veremos como formatear el tiempo de reproduccion y duracion
