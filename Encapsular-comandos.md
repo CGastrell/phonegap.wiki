@@ -87,7 +87,21 @@ Y agregar el metodo `mediaApi.pausa()` cancelando todo lo hecho en el metodo `pl
 ```
 En la inversa de `play()`, si `mediaApi.isPlaying` NO evalua a `true` cancelamos la funcion con `return`. Luego limpiamos el intervalo (recuerdan que lo asignamos a `mediaApi.interval`?), asignammos `mediaApi.isPlaying = false` y pausamos el archivo de audio.
 
+### Limpieza
+Con esta funcionalidad implementada y el interval controlando la actualizacion del tiempo de reproduccion solo restaria hacer algo de limpieza.
 
+Cuando el archivo de audio termine de reproducirse nada le dice al intervalo que debe detenerse, este seguira ejecutandose. Entonces haremos la limpieza en el `onSuccess` handler:
+```javascript
+  onSuccess: function(){
+    if(mediaApi.interval) { // <-- check
+      clearInterval(mediaApi.interval); // <-- clear
+      mediaApi.currentTime.text(0); // <-- reset
+      mediaApi.interval = null; // <-- reset
+      mediaApi.isPlaying = false; // <-- switch
+    }
+    console.log('media stop/played/rec success');
+  },
+```
 A esta altura ya deberiamos tener algo presentable. Eso o no anda nada. Probemos.
 
 A continuacion vamos a resolver algunos problemas heredados del plugin. [Hack time!](Hacking-media-plugin)
