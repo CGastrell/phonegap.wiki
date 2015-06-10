@@ -7,7 +7,7 @@ Despues de varias pruebas encontre que para obtener la duracion 2 cosas tienen q
   * El archivo debe empezar a reproducirse
   * Al menos una llamada a `getCurrentPosition` debe ejecutarse
 
-Entonces, viendo las herramientas a mano, el unico punto donde podemoos interactuar con el archivo de manera condicional es en los cambios de estado: `onStatus`.
+Entonces, viendo las herramientas a mano, el unico punto donde podemos interactuar con el archivo de manera condicional es en los cambios de estado: `onStatus`.
 
 Dada la funcion que implementamos como *status* handler podemos ver, cada vez que reproducimos el archivo, esta secuencia en la consola:
 ```
