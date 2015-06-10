@@ -39,4 +39,4 @@ es la que actualiza el texto del `HTML`. Luego del formato quedaria asi:
 ```javascript
 mediaApi.totalTime.text( ((mediaApi.audio._duration * 100) << 0) / 100 );
 ```
-Probamos esta funcionalidad y pasamos a sistematizar la grabacion y reproduccion de nuestros propios archivos de audio
+Probamos esta funcionalidad y pasamos a sistematizar la [grabacion y reproduccion de nuestros propios archivos de audio](Grabar-y-reproducir)
