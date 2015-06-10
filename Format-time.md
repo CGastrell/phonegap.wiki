@@ -26,3 +26,16 @@ mediaApi.currentTime.text( parseInt(t * 100) / 100 );
 
 
 ## Duracion con formato
+Para implementar este formato debemos ubicarlo en el/los momento/s que actualizamos los valores en la interfaz:
+  * la funcion que ejecuta el intervalo (si copiaron y pegaron yo ya les habia incluido esto en el codigo)
+  * la funcion que obtiene la duracion (`onStatus`)
+
+La funcion `onStatus` es la que usamos para el *falso play* y esta linea:
+```javascript
+mediaApi.totalTime.text(mediaApi.audio._duration);
+```
+es la que actualiza el texto del `HTML`. Luego del formato quedaria asi:
+```javascript
+mediaApi.totalTime.text( ((mediaApi.audio._duration * 100) << 0) / 100 );
+```
+Probamos esta funcionalidad y pasamos a sistematizar la grabacion y reproduccion de nuestros propios archivos de audio
