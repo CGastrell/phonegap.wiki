@@ -40,3 +40,4 @@
 1. [Control y monitoreo de audio](Audio-progress)
   1. [Encapsular play/pausa](Encapsular-comandos)
   1. [Hacks](Hacking-media-plugin)
+  1. [Formato de tiempos](Format-time)
