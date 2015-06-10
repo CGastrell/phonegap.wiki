@@ -38,4 +38,5 @@
   1. [Plugin Media](Plugin-media)
   1. [Pruebas con audio](Pruebas-media)
 1. [Control y monitoreo de audio](Audio-progress)
+  1. [Encapsular play/pausa](Encapsular-comandos)
   1. [Hacks](Hacking-media-plugin)
