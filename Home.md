@@ -42,3 +42,5 @@ Programa
 1. [Control y monitoreo de audio](Audio-progress)
   1. [Encapsular play/pausa](Encapsular-comandos)
   1. [Hacks](Hacking-media-plugin)
+  1. [Grabar y reproducir](Grabar-y-reproducir)
+  1. [Grabar y reproducir](Grabar-y-reproducir)
