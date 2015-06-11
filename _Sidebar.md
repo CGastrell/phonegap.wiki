@@ -41,3 +41,4 @@
   1. [Encapsular play/pausa](Encapsular-comandos)
   1. [Hacks](Hacking-media-plugin)
   1. [Formato de tiempos](Format-time)
+  1. [Grabar y reproducir](Grabar-y-reproducir)
