@@ -78,7 +78,7 @@ Para grabar con prolijidad vamos a hacer otro objeto en nuestra aplicacion: `rec
 
 ### Inicializacion
 ```javascript
-recordApi = {
+var recordApi = {
   initialize: function(){
     //inicializar el boton
     $('#rec').click(function(e){
@@ -148,7 +148,7 @@ Revisamos un poco la sintaxis y probamos.
 
 **Nota**: para revisar la sintaxis es bueno mantener ordenado el objeto que estamos creando. Basicamente el objeto `recordApi` tiene esta estructura (sin importar el orden de los metodos):
 ```javascript
-recordApi = {
+var recordApi = {
   initialize: function(){},
   record: function(){},
   stop: function(){},
