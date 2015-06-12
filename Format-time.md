@@ -19,7 +19,7 @@ pero esto no es eficiente para mostrar, nadie va a necesitar una precision de *f
 
 **Nota**: para redondear el numero se puede usar la funcion `parseInt()` que convertira un numero con decimales a un entero. Aca usamos una operacion entre *bits* (bitwise) dado que es la manera mas rapida de obtener el entero desde un *float*. Si quieren hacer el codigo mas legible pueden reemplazar la linea de codigo por:
 ```javascript
-mediaApi.currentTime.text( parseInt(t * 100) / 100 );
+mediaApi.currentTime.text( parseInt(t).toFixed(2));
 ```
 pero el funcionamiento es el mismo.
 
@@ -37,6 +37,6 @@ mediaApi.totalTime.text(mediaApi.audio._duration);
 ```
 es la que actualiza el texto del `HTML`. Luego del formato quedaria asi:
 ```javascript
-mediaApi.totalTime.text( ((mediaApi.audio._duration * 100) << 0) / 100 );
+mediaApi.totalTime.text(mediaApi.audio._duration.toFixed(2));
 ```
 Probamos esta funcionalidad y pasamos a sistematizar la [grabacion y reproduccion de nuestros propios archivos de audio](Grabar-y-reproducir)
