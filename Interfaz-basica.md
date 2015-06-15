@@ -19,7 +19,23 @@ Para desarrollar la interfaz vamos a empezar con una estructura basica de `HTML`
 <input type="checkbox" disabled name="check6" value="6" /> Experiencia general
 <br />
 ```
+Por otro lado, si esta es una vista de *revision*, los *checkbox* nos podrian complicar la vida. Solo necesitamos **ver** la lista. Nuestra interaccion con la lista sera para saltar directamente a una respuesta o para saber en que punto estamos. 
+
+----------------
+REVIEW!
+
 Asi que vamos a tomar este `HTML` y lo vamos a pegar en un proyecto nuevo. El proyecto lo vamos a probar con *jQuery Mobile*:
 ```
 phonegap create irec --id com.codenautas.interviewrecorder --name "00 Prueba iRec" -src templates\jqm
 ```
+Editamos el archivo `www/index.html` y vamos a pegar el `HTML` dentro del `<div data-role="content">` (reemplacen todo el contenido).
+
+Por el momento no necesitamos correr esto en el dispositivo. Abramos el archivo `www/index.html` en el browser y veamos como se ve. Spoiler alert: horrible.
+
+Hicimos algo mal? Seguro, pero la estructura deberia estar bien. Veamos como se ve sin *jQuery Mobile*. Editen el archivo `www/index.html` y busquen esta linea:
+```html
+<link rel="stylesheet" type="text/css" href="css/jquery.mobile-1.4.5.min.css" />
+```
+Editen la linea para insertar un error en el path del *CSS* (de manera tal que no lo encuentre), por ejemplo anteponiendo un caracter al path: `css/jquery.mobile-1.4.5.min.css` -> `1css/jquery.mobile-1.4.5.min.css`. Graben y actualicen la pagina del browser.
+
+Mejor? Para que las cosas se vean como queremos con *jQuery Mobile* tenemos que saber como se usan. Veamos la pagina de demos de *jQuery Mobile*: 
