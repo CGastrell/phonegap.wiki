@@ -2,6 +2,13 @@
 
 Para desarrollar la interfaz vamos a empezar con una estructura basica de `HTML`. Teoricamente este `HTML` deberia cubrir las necesidades de la interfaz de reproduccion:
 ```html
+<p>
+  <button>Grabar</button>
+  <button>Pausa</button>
+  <button>Play</button>
+  <button>Rew 10'</button>
+  <span>07:41</span>
+</p>
 <input type="checkbox" disabled name="check1" value="1" /> Preséntese y cuénteme por qué quiere hacer el curso de Phonegap
 <button>Go!</button>
 <br />
@@ -19,7 +26,30 @@ Para desarrollar la interfaz vamos a empezar con una estructura basica de `HTML`
 <input type="checkbox" disabled name="check6" value="6" /> Experiencia general
 <br />
 ```
-Por otro lado, si esta es una vista de *revision*, los *checkbox* nos podrian complicar la vida. Solo necesitamos **ver** la lista. Nuestra interaccion con la lista sera para saltar directamente a una respuesta o para saber en que punto estamos. 
+Por otro lado, si esta es una vista de *revision*, los *checkbox* nos podrian complicar la vida. Solo necesitamos **ver** la lista. Nuestra interaccion con la lista sera para saltar directamente a una respuesta o para saber en que punto estamos. Si removemos los checkbox la lista se hace mas simple:
+```html
+<p>
+  <button>Grabar</button>
+  <button>Pausa</button>
+  <button>Play</button>
+  <button>Rew 10'</button>
+  <span>07:41</span>
+</p>
+Preséntese y cuénteme por qué quiere hacer el curso de Phonegap
+<br />
+Nombre
+<br />
+Edad
+<br />
+Conocimientos previos
+<br />
+Experiencia en mobile
+<br />
+Experiencia general
+<br />
+```
+Ver en browser
+
 
 ----------------
 REVIEW!
