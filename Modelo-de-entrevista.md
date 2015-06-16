@@ -54,12 +54,12 @@ function crearEntrevista() {
   var entrevista = {
     nombre: 'Curso Phonegap',
     preguntas: {
-      1: "Preséntese y cuénteme por qué quiere hacer el curso de Phonegap",
-      2: "Nombre",
-      3: "Edad",
-      4: "Conocimientos previos",
-      5: "Experiencia en mobile",
-      6: "Experiencia general"
+      1: {texto: "Preséntese y cuénteme por qué quiere hacer el curso de Phonegap"},
+      2: {texto: "Nombre"},
+      3: {texto: "Edad"},
+      4: {texto: "Conocimientos previos"},
+      5: {texto: "Experiencia en mobile"},
+      6: {texto: "Experiencia general"}
     }
   };
   return entrevista;
@@ -151,12 +151,12 @@ $.each(entrevista.preguntas, function(i,e) {...});
 las variables que recibe la funcion iteradora son `i` y `e`, que representan el *key*/*value* de `entrevista.preguntas`:
 ```javascript
 preguntas: {
-  1: "Preséntese y cuénteme por qué quiere hacer el curso de Phonegap",
-  2: "Nombre",
-  3: "Edad",
-  4: "Conocimientos previos",
-  5: "Experiencia en mobile",
-  6: "Experiencia general"
+  1: {texto: "Preséntese y cuénteme por qué quiere hacer el curso de Phonegap"},
+  2: {texto: "Nombre"},
+  3: {texto: "Edad"},
+  4: {texto: "Conocimientos previos"},
+  5: {texto: "Experiencia en mobile"},
+  6: {texto: "Experiencia general"}
 }
 ```
 entonces `i` tendra el *key* (1,2,3,4,5,6) y `e` tendra los valores correspondientes a las preguntas. Volviendo a nuestra iteracion:
