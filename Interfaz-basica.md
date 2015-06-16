@@ -26,7 +26,11 @@ Para desarrollar la interfaz vamos a empezar con una estructura basica de `HTML`
 <input type="checkbox" disabled name="check6" value="6" /> Experiencia general
 <br />
 ```
-Por otro lado, si esta es una vista de *revision*, los *checkbox* nos podrian complicar la vida. Solo necesitamos **ver** la lista. Nuestra interaccion con la lista sera para saltar directamente a una respuesta o para saber en que punto estamos. Si removemos los checkbox la lista se hace mas simple:
+Varias cosas podrian estar mejor:
+  * si esta es una vista de *revision*, los *checkbox* nos podrian complicar la vida. Solo necesitamos **ver** la lista. Nuestra interaccion con la lista sera para saltar directamente a una respuesta o para saber en que punto estamos. Si removemos los checkbox la lista se hace mas simple.
+  * vamos a querer, eventualmente, poder interactuar con la lista de respuestas, asi que deberiamos encerrarlas en otro '<p>' que podamos identificar
+  * cada una de las *respuestas* va a ocupar una linea, entonces tambien podemos encerrarlas en un '<div>' y remover los '<br />'
+
 ```html
 <p>
   <button>Grabar</button>
@@ -35,18 +39,26 @@ Por otro lado, si esta es una vista de *revision*, los *checkbox* nos podrian co
   <button>Rew 10'</button>
   <span>07:41</span>
 </p>
-Preséntese y cuénteme por qué quiere hacer el curso de Phonegap
-<br />
-Nombre
-<br />
-Edad
-<br />
-Conocimientos previos
-<br />
-Experiencia en mobile
-<br />
-Experiencia general
-<br />
+<p id="respuestas">
+  <div>
+    Preséntese y cuénteme por qué quiere hacer el curso de Phonegap
+  </div>
+  <div>
+    Nombre
+  </div>
+  <div>
+    Edad
+  </div>
+  <div>
+    Conocimientos previos
+  </div>
+  <div>
+    Experiencia en mobile
+  </div>
+  <div>
+    Experiencia general
+  </div>
+</p>
 ```
 
 Vamos a tomar este `HTML` y lo vamos a probar en un proyecto nuevo. El proyecto lo vamos a probar con *jQuery Mobile*:
@@ -69,16 +81,24 @@ Corregimos el `HTML` y deberia quedarnos algo asi:
   <button class="ui-btn ui-btn-inline ui-mini ui-btn-b">07:41</button>
   <span>07:41</span>
 </p>
-Preséntese y cuénteme por qué quiere hacer el curso de Phonegap
-<br />
-Nombre
-<br />
-Edad
-<br />
-Conocimientos previos
-<br />
-Experiencia en mobile
-<br />
-Experiencia general
-<br />
+<p id="respuestas">
+  <div>
+    Preséntese y cuénteme por qué quiere hacer el curso de Phonegap
+  </div>
+  <div>
+    Nombre
+  </div>
+  <div>
+    Edad
+  </div>
+  <div>
+    Conocimientos previos
+  </div>
+  <div>
+    Experiencia en mobile
+  </div>
+  <div>
+    Experiencia general
+  </div>
+</p>
 ```
