@@ -48,13 +48,8 @@ Experiencia en mobile
 Experiencia general
 <br />
 ```
-Ver en browser
 
-
-----------------
-REVIEW!
-
-Asi que vamos a tomar este `HTML` y lo vamos a probar en un proyecto nuevo. El proyecto lo vamos a probar con *jQuery Mobile*:
+Vamos a tomar este `HTML` y lo vamos a probar en un proyecto nuevo. El proyecto lo vamos a probar con *jQuery Mobile*:
 ```
 phonegap create irec --id com.codenautas.interviewrecorder --name "00 Prueba iRec" -src templates\jqm
 ```
@@ -62,3 +57,28 @@ Editamos el archivo `www/index.html` y vamos a pegar el `HTML` dentro del `<div 
 
 Por el momento no necesitamos correr esto en el dispositivo. Abramos el archivo `www/index.html` en el browser y veamos como se ve. Spoiler alert: horrible.
 
+Lo primero que vemos es que los botones se ubican usando un *bloque*, nosotros necesitamos que esten uno al lado del otro (inline). Veamos documentacion de *jQuery Mobile* para ver como ubicar botones *inline*: http://demos.jquerymobile.com/1.4.5/button-markup/
+
+Corregimos el `HTML` y deberia quedarnos algo asi:
+```html
+<p>
+  <button class="ui-btn ui-btn-inline ui-mini">Grabar</button>
+  <button class="ui-btn ui-btn-inline ui-mini">Pausa</button>
+  <button class="ui-btn ui-btn-inline ui-mini">Play</button>
+  <button class="ui-btn ui-btn-inline ui-mini">Rew 10"</button>
+  <button class="ui-btn ui-btn-inline ui-mini ui-btn-b">07:41</button>
+  <span>07:41</span>
+</p>
+Preséntese y cuénteme por qué quiere hacer el curso de Phonegap
+<br />
+Nombre
+<br />
+Edad
+<br />
+Conocimientos previos
+<br />
+Experiencia en mobile
+<br />
+Experiencia general
+<br />
+```
