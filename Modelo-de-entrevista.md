@@ -122,7 +122,7 @@ Por ser un *event handler*, este puede estar fuera de la funcion `init()`. Se ej
       //creamos un div
       var div = $('<div />');
       //le asignamos el texto de la pregunta
-      div.append(e);
+      div.append(e.text);
       //y lo agregamos al container (div#respuestas)
       container.append(div);
     });
