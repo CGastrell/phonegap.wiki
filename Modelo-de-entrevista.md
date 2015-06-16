@@ -101,19 +101,10 @@ function crearEntrevistaEjemplo(){
 Con estas 2 funciones podemos generar tanto el modelo de la entrevista como un ejemplo de esa misma entrevista para revision.
 
 ### Inicializacion e iteracion
-Si bien removimos los estilos de *jQuery Mobile* todavia tenemos toda la funcionalidad aplicada. La *pagina* que estamos usando es `#home`. Vamos a interceptar cuando *jQuery* esta creando la *pagina*.
+Si bien removimos los estilos de *jQuery Mobile* todavia tenemos toda la funcionalidad aplicada. La *pagina* que estamos usando es `#home`. Vamos a agregar un handler cuando *jQuery* cree la *pagina*.
 
-En la funcion `init()` agregaremos un *handler* al evento `pagecreate` y dentro vamos a llamar a nuestras funciones para poder iterar:
+Por ser un *event handler*, este puede estar fuera de la funcion `init()`. Se ejecutara cuando se dispare el evento *pagecreate*. Dentro vamos a llamar a nuestras funciones para poder iterar:
 ```javascript
-function init(){
-  console.log('init');
-  // Configuracion de JQM para phonegap
-  $.mobile.allowCrossDomainPages = true;
-  $.support.cors = true;
-  $.mobile.buttonMarkup.hoverDelay = 0;
-  $.mobile.pushStateEnabled = false;
-  $.mobile.defaultPageTransition = "none";
-
   $('#home').on('pagecreate', function(e){
     //creamos el modelo de datos
     var entrevista = crearEntrevista();
@@ -136,8 +127,6 @@ function init(){
       container.append(div);
     });
   });
-}
-
 ```
 Actualizamos la pagina en el browser y deberiamos ver la lista de preguntas generada automagicamente.
 
@@ -217,7 +206,6 @@ function createSeekButton(time){
 
 Entonces, volviendo a la funcion de inicializacion, cuando iteramos por sobre las preguntas extraemos del array de *tags* los tags que corresponden a cada pregunta:
 ```javascript
-  //...
   $('#home').on('pagecreate', function(e){
     //creamos el modelo de datos
     var entrevista = crearEntrevista();
