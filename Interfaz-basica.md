@@ -44,21 +44,27 @@ Varias cosas podrian estar mejor:
 </div>
 <div id="respuestas">
   <div>
+    <button>+</button>
     Preséntese y cuénteme por qué quiere hacer el curso de Phonegap
   </div>
   <div>
+    <button>+</button>
     Nombre
   </div>
   <div>
+    <button>+</button>
     Edad
   </div>
   <div>
+    <button>+</button>
     Conocimientos previos
   </div>
   <div>
+    <button>+</button>
     Experiencia en mobile
   </div>
   <div>
+    <button>+</button>
     Experiencia general
   </div>
 </div>
