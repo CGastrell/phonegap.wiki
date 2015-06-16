@@ -28,8 +28,8 @@ Para desarrollar la interfaz vamos a empezar con una estructura basica de `HTML`
 ```
 Varias cosas podrian estar mejor:
   * si esta es una vista de *revision*, los *checkbox* nos podrian complicar la vida. Solo necesitamos **ver** la lista. Nuestra interaccion con la lista sera para saltar directamente a una respuesta o para saber en que punto estamos. Si removemos los checkbox la lista se hace mas simple.
-  * vamos a querer, eventualmente, poder interactuar con la lista de respuestas, asi que deberiamos encerrarlas en otro '<p>' que podamos identificar
-  * cada una de las *respuestas* va a ocupar una linea, entonces tambien podemos encerrarlas en un '<div>' y remover los '<br />'
+  * vamos a querer, eventualmente, poder interactuar con la lista de respuestas, asi que deberiamos encerrarlas en otro `<p>` que podamos identificar
+  * cada una de las *respuestas* va a ocupar una linea, entonces tambien podemos encerrarlas en un `<div>` y remover los `<br />`
 
 ```html
 <p>
