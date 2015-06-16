@@ -2,13 +2,13 @@
 
 Para desarrollar la interfaz vamos a empezar con una estructura basica de `HTML`. Teoricamente este `HTML` deberia cubrir las necesidades de la interfaz de reproduccion:
 ```html
-<p>
+<div>
   <button>Grabar</button>
   <button>Pausa</button>
   <button>Play</button>
   <button>Rew 10'</button>
   <span>07:41</span>
-</p>
+</div>
 <input type="checkbox" disabled name="check1" value="1" /> Preséntese y cuénteme por qué quiere hacer el curso de Phonegap
 <button>Go!</button>
 <br />
@@ -32,14 +32,14 @@ Varias cosas podrian estar mejor:
   * cada una de las *respuestas* va a ocupar una linea, entonces tambien podemos encerrarlas en un `<div>` y remover los `<br />`
 
 ```html
-<p>
+<div>
   <button>Grabar</button>
   <button>Pausa</button>
   <button>Play</button>
   <button>Rew 10'</button>
   <span>07:41</span>
-</p>
-<p id="respuestas">
+</div>
+<div id="respuestas">
   <div>
     Preséntese y cuénteme por qué quiere hacer el curso de Phonegap
   </div>
@@ -58,7 +58,7 @@ Varias cosas podrian estar mejor:
   <div>
     Experiencia general
   </div>
-</p>
+</div>
 ```
 
 Vamos a tomar este `HTML` y lo vamos a probar en un proyecto nuevo. El proyecto lo vamos a probar con *jQuery Mobile*:
@@ -73,15 +73,15 @@ Lo primero que vemos es que los botones se ubican usando un *bloque*, nosotros n
 
 Corregimos el `HTML` y deberia quedarnos algo asi:
 ```html
-<p>
+<div>
   <button class="ui-btn ui-btn-inline ui-mini">Grabar</button>
   <button class="ui-btn ui-btn-inline ui-mini">Pausa</button>
   <button class="ui-btn ui-btn-inline ui-mini">Play</button>
   <button class="ui-btn ui-btn-inline ui-mini">Rew 10"</button>
   <button class="ui-btn ui-btn-inline ui-mini ui-btn-b">07:41</button>
   <span>07:41</span>
-</p>
-<p id="respuestas">
+</div>
+<div id="respuestas">
   <div>
     Preséntese y cuénteme por qué quiere hacer el curso de Phonegap
   </div>
@@ -100,5 +100,5 @@ Corregimos el `HTML` y deberia quedarnos algo asi:
   <div>
     Experiencia general
   </div>
-</p>
+</div>
 ```
