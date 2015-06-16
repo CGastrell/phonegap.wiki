@@ -50,8 +50,8 @@ Con este modelo tentativo ya podemos iterar para generar la lista de nuestra int
 
 Vamos a generar una funcion en el archivo `www/js/index.js` que nos devuelva esta estructura:
 ```javascript
-function crearEntrevista() {
-  var entrevista = {
+function crearGuia() {
+  var guia = {
     nombre: 'Curso Phonegap',
     preguntas: {
       1: {texto: "Preséntese y cuénteme por qué quiere hacer el curso de Phonegap"},
@@ -62,12 +62,12 @@ function crearEntrevista() {
       6: {texto: "Experiencia general"}
     }
   };
-  return entrevista;
+  return guia;
 }
 ```
 Con la misma metodologia vamos a crear una funcion que devuelva el modelo de una entrevista para revision:
 ```javascript
-function crearEntrevistaEjemplo(){
+function crearEntrevista(){
   var entrevista = {
     interview: 34,
     start: '2001-12-14T21:59:43.10-03:00',
@@ -107,7 +107,7 @@ Por ser un *event handler*, este puede estar fuera de la funcion `init()`. Se ej
 ```javascript
   $('#home').on('pagecreate', function(e){
     //creamos el modelo de datos
-    var entrevista = crearEntrevista();
+    var guia = crearGuia();
 
     //seleccionamos el div con id=respuestas
     var container = $('div#respuestas', this);
@@ -116,9 +116,9 @@ Por ser un *event handler*, este puede estar fuera de la funcion `init()`. Se ej
     container.empty();
 
     //creamos una entrevista para revision
-    var respuestas = crearEntrevistaEjemplo();
+    var respuestas = crearEntrevista();
 
-    $.each(entrevista.preguntas, function(i,e){
+    $.each(guia.preguntas, function(i,e){
       //creamos un div
       var div = $('<div />');
       //le asignamos el texto de la pregunta
@@ -146,9 +146,9 @@ function createTagButton(ref){
 ```
 Esta funcion recibe como parametro la referencia a la pregunta. Si vemos la iteracion:
 ```javascript
-$.each(entrevista.preguntas, function(i,e) {...});
+$.each(guia.preguntas, function(i,e) {...});
 ```
-las variables que recibe la funcion iteradora son `i` y `e`, que representan el *key*/*value* de `entrevista.preguntas`:
+las variables que recibe la funcion iteradora son `i` y `e`, que representan el *key*/*value* de `guia.preguntas`:
 ```javascript
 preguntas: {
   1: {texto: "Preséntese y cuénteme por qué quiere hacer el curso de Phonegap"},
@@ -161,7 +161,7 @@ preguntas: {
 ```
 entonces `i` tendra el *key* (1,2,3,4,5,6) y `e` tendra los valores correspondientes a las preguntas. Volviendo a nuestra iteracion:
 ```javascript
-    $.each(entrevista.preguntas, function(i,e){
+    $.each(guia.preguntas, function(i,e){
       //creamos un div
       var div = $('<div />');
 
@@ -208,7 +208,7 @@ Entonces, volviendo a la funcion de inicializacion, cuando iteramos por sobre la
 ```javascript
   $('#home').on('pagecreate', function(e){
     //creamos el modelo de datos
-    var entrevista = crearEntrevista();
+    var guia= crearGuia();
 
     //seleccionamos el div con id=respuestas
     var container = $('div#respuestas', this);
@@ -217,9 +217,9 @@ Entonces, volviendo a la funcion de inicializacion, cuando iteramos por sobre la
     container.empty();
 
     //creamos una entrevista para revision
-    var respuestas = crearEntrevistaEjemplo();
+    var respuestas = crearEntrevista();
 
-    $.each(entrevista.preguntas, function(i,e){
+    $.each(guia.preguntas, function(i,e){
       //creamos un div
       var div = $('<div />');
 
