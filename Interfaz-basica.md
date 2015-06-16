@@ -83,4 +83,4 @@ Para poder trabajar primero en la estructura vamos a sacar los estilos de *jQuer
 ```
 Actualizamos la pagina en el browser y vemos el `HTML` sin estilos. Igual se ve feo, pero por el momento sirve.
 
-A continuacion evaluaremos los [modelos de datos de la entrevista] y una revision de ejemplo
+A continuacion evaluaremos los [modelos de datos de la entrevista](Modelo-de-entrevista) y una revision de ejemplo
