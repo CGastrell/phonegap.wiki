@@ -1,6 +1,7 @@
 ## Revision
 Empezamos por la vista de revision porque pienso que nos va a dar una base mas solida de cuales son las necesidades por sobre el modelo de datos y el procesamiento.
 
+### Estructura
 Para desarrollar la interfaz vamos a empezar con una estructura basica de `HTML`. Teoricamente este `HTML` deberia cubrir las necesidades de la interfaz de reproduccion:
 ```html
 <div>
@@ -71,3 +72,15 @@ Editamos el archivo `www/index.html` y vamos a pegar el `HTML` dentro del `<div 
 
 Por el momento no necesitamos correr esto en el dispositivo. Abramos el archivo `www/index.html` en el browser y veamos como se ve. *Spoiler alert*: horrible.
 
+### Remover (temporalmente) estilos de jQuery Mobile
+Para poder trabajar primero en la estructura vamos a sacar los estilos de *jQuery Mobile*. Para esto solo hay que localizar la linea donde se incorpora el *CSS* y comentarla (o hacer que falle cambiando el nombre):
+```html
+<link rel="stylesheet" type="text/css" href="css/jquery.mobile-1.4.5.min.css" />
+```
+**Comentada**:
+```html
+<!-- <link rel="stylesheet" type="text/css" href="csss/jquery.mobile-1.4.5.min.css" /> -->
+```
+Actualizamos la pagina en el browser y vemos el `HTML` sin estilos. Igual se ve feo, pero por el momento sirve.
+
+A continuacion evaluaremos los [modelos de datos de la entrevista] y una revision de ejemplo
