@@ -1,3 +1,3 @@
-## Tiempo de viejos amigos: mediaApi y recordApi
+## Tiempo de viejos amigos: mediaApi
 
-Para agregar la funcionalidad a la interfaz de revision vamos a traer los objetos `mediaApi` y `recordApi`, deberian estar en `prueba14`. Tambien debemos traer la funcion `getRecordingFile()`
+Para agregar la funcionalidad a la interfaz de revision vamos a traer el objeto `mediaApi`, deberia estar en `prueba14`.
