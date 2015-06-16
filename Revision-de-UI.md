@@ -24,15 +24,15 @@ Tentativamente se me ocurre que todos estos elementos son facilmente representab
 ```
 
 ### Modo revision
-Mientras se esta tomando la entrevista se puede ver:
-  * Un boton para empezar a grabar (?)
-  * Un boton para pausar la reproduccion
+Mientras se esta revisando la entrevista se puede ver:
   * Un boton para iniciar la reproduccion (play)
+  * Un boton para pausar la reproduccion
+  * Un boton para detener la reproduccion (stop)
   * Un boton para volver 10 segundos hacia atras
-  * Un temporizador que muestra el tiempo de reproduccion de la entrevista
+  * Un indicador que muestra el tiempo de reproduccion de la entrevista
   * Un listado de checkboxes con las preguntas de la entrevista
     * Cada checkbox del listado se va tildando a medida que la reproduccion pasa el tiempo en que fue respondido
-    * Cada checkbox posee un boton a la derecha que puede llevarnos a ese momento en la reproduccion
+    * Cada checkbox posee un boton a la derecha que puede llevarnos al momento en la reproduccion donde fue anotado
   * ~~Una linea de tiempo del audio de la entrevista con referencias a las respuestas dadas~~
 
 Nuevamente descartaria la linea de tiempo hasta tener mas avanzado el desarrollo. No entiendo bien la utilidad del boton para grabar en este caso.
@@ -41,7 +41,7 @@ Nuevamente descartaria la linea de tiempo hasta tener mas avanzado el desarrollo
 El codigo `HTML` sigue siendo simple, solo deshabilitaria los checkboxes, en cuyo caso ya no necesitariamos los `<label>`
 ```html
 <p>
-  <button>Grabar</button> <button>Pausa</button> <button>Play</button> <button>Rew 10'</button> <span>07:41</span>
+  <button>Play</button> <button>Pausa</button> <button>Stop</button> <button>Rew 10'</button> <span>07:41</span>
 </p>
 <input type="checkbox" disabled name="check1" value="1" /> Preséntese y cuénteme por qué quiere hacer el curso de Phonegap
 <button>Go!</button>
@@ -65,4 +65,3 @@ Primero pondria en funcionamiento este codigo `HTML`, luego buscaria que framewo
   * que se vea mas fachero
   * que optimice los tamaños y accesibilidad
   * que no sea dificil de aprender/adaptar
-
