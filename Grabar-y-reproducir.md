@@ -97,7 +97,7 @@ var recordApi = {
     recordApi.isRecording = false;
 
     //obtener la ruta al archivo de grabacion
-    getRecordingFile(function(file){
+    getRecordFile(function(file){
       recordApi.recordFile = file.nativeURL;
     });
   },
