@@ -258,4 +258,6 @@ Entonces, volviendo a la funcion de inicializacion, cuando iteramos por sobre la
   });
 }
 ```
-Una vez mas, actualizamos la pagina y vemos los cambios
+Una vez mas, actualizamos la pagina y vemos los cambios.
+
+Si todo esta bien hasta aca, podemos avanzar y agregar la [funcionalidad de la revision](iRec-revision)
