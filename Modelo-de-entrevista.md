@@ -169,7 +169,7 @@ entonces `i` tendra el *key* (1,2,3,4,5,6) y `e` tendra los valores correspondie
       div.append( createTagButton(i) );
 
       //le asignamos el texto de la pregunta
-      div.append(e);
+      div.append(e.texto);
       //y lo agregamos al container (div#respuestas)
       container.append(div);
     });
@@ -227,7 +227,7 @@ Entonces, volviendo a la funcion de inicializacion, cuando iteramos por sobre la
       div.append( createTagButton(i) );
 
       //le asignamos el texto de la pregunta
-      div.append(e);
+      div.append(e.texto);
 
       var tags = respuestas.tags.filter(function(tag){
         //devolvemos true solo si el tag.ref es igual
