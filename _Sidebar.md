@@ -48,3 +48,8 @@
   1. [Entrevista: modelo](Modelo-de-entrevista)
   1. [Funcionalidad: revision](iRec-revision)
   1. [Seleccion de framework](Seleccion-de-framework)
+1. [iRec: navegacion](irec-navegacion)
+  1. [iRec: fileApi](irec-fileapi)
+  1. [iRec: guias](irec-guias)
+  1. [iRec: entrevistas](irec-entrevistas)
+  1. [iRec: recordApi](irec-recordApi)
