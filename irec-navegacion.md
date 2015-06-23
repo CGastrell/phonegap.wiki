@@ -188,3 +188,5 @@ Esta pagina esta para completar el circuito basico, por el momento no va a tener
 </div>
 <!-- /PAGINA FORM NUEVA GUIA -->
 ```
+
+Sin mas inicializacion deberiamos poder probar esta estructura tanto en el dispositivo como en el browser. Go!
