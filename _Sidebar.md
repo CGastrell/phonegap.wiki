@@ -53,3 +53,6 @@
   1. [iRec: guias](irec-guias)
   1. [iRec: entrevistas](irec-entrevistas)
   1. [iRec: recordApi](irec-recordApi)
+  1. [iRec: helpers](irec-helpers)
+  1. [iRec: mediaApi](irec-mediaapi)
+  1. [iRec: inicilizar paginas](irec-irec-inicializar-interfaz)
