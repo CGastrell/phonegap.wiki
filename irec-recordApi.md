@@ -197,3 +197,48 @@ Teniamos esta funcion pero ahora la incluimos en el objeto ya que necesitaremos 
     return button;
   },
 ```
+### onStop
+La funcion que se ejecuta cuando detenemos la grabacion se encarga principalmente de limpiar un poco y llevarnos a la vista de revision con la entrevista recien grabada
+```javascript
+  onStop: function(){
+    console.log('recordApi.onStop');
+    recordApi.media.release();
+    recordApi.media = null;
+    recordApi.entrevista.stop = new Date();
+    entrevistas.agregar(recordApi.entrevista, function(entrevista){
+      $('#revision').data('entrevistaIdx',entrevistas.lista.length - 1);
+      $(':mobile-pagecontainer').pagecontainer('change','#revision');
+    });
+  },
+```
+A su vez tambien marca el `Date` en `entrevista.stop` y usa el metodo `entrevistas.agregar` para guardar los datos de la entrevista. Al finalizar esta llamada hacemos 2 cosas:
+  * configurar la propiedad `data` de la vista de revision con el ultimo indice del array de entrevistas (`entrevistas.length - 1`)
+  * nos dirige, por codigo, a la pagina #revision (si, en jQueryMobile es un asco esta llamada, pero es lo que hay) `$(':mobile-pagecontainer').pagecontainer('change','#revision');`
+
+### onStatus
+Cuando detectamos el cambio de estado del archivo (`recordApi.media`) a *RUNNING* (o sea, grabando) nos encargamos de configurar ultimos detalles (`entrevista.start = new Date()`) e inicializamos el `setInterval` para mantener el reloj, cambiamos el texto y color del boton. Luego cuando cambie a *STOPPED* volveremos todo atras para que quede listo para otra grabacion.
+
+```javascript
+  onStatus: function(status){
+    switch(status) {
+      case Media.MEDIA_RUNNING:
+        console.log('Status change: running');
+        recordApi.timer = setInterval(recordApi.updateClock,500);
+        recordApi.isRecording = true;
+        recordApi.entrevista.start = new Date();
+        recordApi.button.css('background-color','red');
+        recordApi.button.text('Detener');
+        $.mobile.loading('hide');
+      break;
+      case Media.MEDIA_STOPPED:
+        console.log('Status change: stopped');
+        clearInterval(recordApi.timer);
+        recordApi.timer = null;
+        recordApi.isRecording = false;
+        recordApi.button.css('background-color', '#333');
+        recordApi.button.text('Grabar');
+      break;
+    }
+  }
+```
+Ahora vemos un par de [funciones de ayuda](irec-helpers) que estamos utilizando antes de probar.
