@@ -55,4 +55,4 @@
   1. [iRec: recordApi](irec-recordApi)
   1. [iRec: helpers](irec-helpers)
   1. [iRec: mediaApi](irec-mediaapi)
-  1. [iRec: inicilizar paginas](irec-inicializar-interfaz)
+  1. [iRec: inicializar paginas](irec-inicializar-interfaz)
