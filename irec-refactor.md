@@ -33,4 +33,4 @@ Consecuentemente, en el archivo `index.html`, tendremos que incluir cada uno de 
 
 Coloquen en cada archivo el objeto que se indica en el nombre y las funciones de ayuda (esas funciones que quedaban sueltas) en `js/helpers.js`
 
-Luego vamos a refactorear y verificar la funcionalidad de cada uno empezando por [fileApi.js](irec-fileapi-refactor)
+Luego vamos a refactorear y verificar la funcionalidad de cada uno empezando por [mediaApi.js](iRec-mediaApi-refactor)
