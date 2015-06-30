@@ -15,7 +15,8 @@ Quedan un par de pendientes:
 Para pensar:
   * eventualmente vamos a querer importar/exportar guias y entrevistas, donde o como se visualizaria esto?
 
-Para sacar ideas:
+Para sacar ideas/documentacion:
   * http://demos.jquerymobile.com/1.4.5
   * http://www.idangero.us/framework7/#.VZJwuXpViko
+  * http://docs.phonegap.com/en/edge/cordova_file_file.md.html
   * [busqueda en google](https://www.google.com.ar/webhp?sourceid=chrome-instant&ion=1&espv=2&ie=UTF-8#q=mobile%20css%20framework)
