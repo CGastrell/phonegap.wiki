@@ -31,25 +31,6 @@ Consecuentemente, en el archivo `index.html`, tendremos que incluir cada uno de 
     <script type="text/javascript" src="js/jquery.mobile-1.4.5.min.js"></script>
 ```
 
-# Refactor mediaApi -> revisionApi  
+Coloquen en cada archivo el objeto que se indica en el nombre y las funciones de ayuda (esas funciones que quedaban sueltas) en `js/helpers.js`
 
-setInterval(revisionApi.onUpdate, 500);
-
-revisionApi.reset()
-
-revisionApi.initialize -> DELETE
-
-fake play -> totalTime !!! -> revisionApi.mediaDuration
-
-separar archivo
-
-# Nueva guia
-
-.sortable()
-
-http://forresst.github.io/2012/06/22/Make-a-list-jQuery-Mobile-sortable-by-drag-and-drop/
-
-Agregar jquery-ui.min.js
-
-Agregar jquery touch punch  
-http://touchpunch.furf.com/
+Luego vamos a refactorear y verificar la funcionalidad de cada uno empezando por [fileApi.js](irec-fileapi-refactor)
