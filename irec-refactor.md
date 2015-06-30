@@ -14,7 +14,7 @@ Para hacer el proyecto mas legible y manejable vamos a repartir la funcionalidad
   * js/helpers.js
   * js/guias.js
   * js/entrevistas.js
-  * js/revisionapi.js
+  * js/revisionapi.js <- mediaApi va aca dentro
   * js/recordapi.js
 
 Consecuentemente, en el archivo `index.html`, tendremos que incluir cada uno de estos archivos donde antes solo incluiamos `js/index.js`, justo antes de cerrar el tag `</body>`:
@@ -33,4 +33,4 @@ Consecuentemente, en el archivo `index.html`, tendremos que incluir cada uno de 
 
 Coloquen en cada archivo el objeto que se indica en el nombre y las funciones de ayuda (esas funciones que quedaban sueltas) en `js/helpers.js`
 
-Luego vamos a refactorear y verificar la funcionalidad de cada uno empezando por [mediaApi.js](iRec-mediaApi-refactor)
+Luego vamos a refactorear y verificar la funcionalidad de cada uno empezando por [revisionapi.js](iRec-mediaApi-refactor)
