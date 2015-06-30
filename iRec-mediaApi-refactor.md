@@ -119,6 +119,8 @@ var revisionApi = {
     if(revisionApi.audio) {
       revisionApi.audio.release();
     }
+    revisionApi.mediaStartDate = 0;
+    revisionApi.mediaDuration = 0;
     revisionApi.interval = null;
     revisionApi.audio = null;
     revisionApi.playTime = 0;
