@@ -66,3 +66,5 @@
   1. [iRec: re-inicializando](iRec-inicializacion-2)
   1. [iRec: re-ordenando](iRec-sortable)
   1. [iRec: pendientes](iRec-wrapping-up)
+1. [iRec: informe](iRec-ux-report)
+  1. [iRec: archivos huerfanos](iRec-orphans)
