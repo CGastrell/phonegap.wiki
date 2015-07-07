@@ -74,17 +74,17 @@ Ahora que tenemos el boton que queriamos entonces podemos intervenirlo para que 
 
 Entonces, dentro del handler de `pagecreate` agregamos primero nuestro selector y usamos `on()` para capturar el evento `click`:
 ```javascript
-$('a[href="#revision"]').on('click', function(evt) {
+$('a[href="#home"]', '#revision').on('click', function(evt) {
   // nuestro codigo aca
 });
 ```
 Dentro vamos a cancelar el funcionamiento normal del evento y agregar la llamada a `revisionApi` para que detenga el funcionamiento y haga un reset:
 ```javascript
-$('a[href="#revision"]').on('click', function(evt) {
+$('a[href="#home"]', '#revision').on('click', function(evt) {
   evt.preventDefault(); // cancelar evento
 
   if(revisionApi.isPlaying) {
-    revisionApi.stop();
+    revisionApi.pausa(); // <-- luego cambiaremos por stop
     revisionApi.reset();
   }
 
