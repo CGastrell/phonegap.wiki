@@ -12,8 +12,8 @@ Usando un poco la aplicacion encontre estos problemas:
 Esta lista conforma una serie de *issues* que vamos a ir resolviendo.
   * [intervenir el boton de volver en la vista de revision](iRec-revision-backbutton)
   * [intervenir el boton de volver en la vista de entrevista](iRec-entrevista-backbutton)
-  * [corregir funcionalidad de los botones `Go!` para que funcionen correctamente si el archivo de revision no esta reproduciendose](iRec-seekbuttons)
   * [guardar los cambios en una entrevista hechos durante una revision](iRec-guardar-cambios-entrevista)
-  * [dar funcionalidad al boton para volver 10 segundos](iRec-backTen-button)
   * [dar funcionalidad al boton stop en la revision](iRec-revision-stop-button)
+  * [dar funcionalidad al boton para volver 10 segundos](iRec-backTen-button)
+  * [corregir funcionalidad de los botones `Go!` para que funcionen correctamente si el archivo de revision no esta reproduciendose](iRec-seekbuttons)
   * [buscar archivos en el directorio audio y comparar con los archivos de las entrevistas](iRec-orphans)
