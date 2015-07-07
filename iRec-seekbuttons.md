@@ -33,4 +33,4 @@ Solo necesitamos agregarle un `if` al principio para que, si esta detenido, inic
     revisionApi.audio.seekTo(ms);
   },
 ```
-Con estas correcciones nuestra aplicacion solo necesita una ultima pulida de diseño, algo en lo que, lamentablemente, no puedo darles mucha ayuda.
+Nuestra ultima modificacion sera implementar un metodo para [limpiar los archivos de audio que quedan colgados por ahi](iRec-orphans).
