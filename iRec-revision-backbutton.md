@@ -94,4 +94,4 @@ $('a[href="#revision"]').on('click', function(evt) {
 ```
 Probar en el browser y luego, descomentando el codigo de inicializacion, en el dispositivo.
 
-Vamos a repetir un (procedimiento similar en `#interview`)[iRec-entrevista-backbutton]
+Vamos a repetir un [procedimiento similar en `#interview`](iRec-entrevista-backbutton)
