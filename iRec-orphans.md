@@ -178,7 +178,7 @@ $('#home').on('pagecreate', function(){
     $.mobile.loading('show');
 
     // y llamamos a nuestro metodo en entrevistas
-    revisionApi.encontrarArchivosHuerfanos(function(archivos){
+    entrevistas.encontrarArchivosHuerfanos(function(archivos){
       // contamos cuantos volvieron
       var cantidad = archivos.length;
 
