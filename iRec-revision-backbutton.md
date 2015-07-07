@@ -48,12 +48,50 @@ El elemento tiene varios atributos:
 
 Para seleccionar el elemento a traves de sus atributos la nomenclatura es la siguiente:
 ```javascript
+//atentos a la apertura y cierre de comillas simples y dobles
 $('a[atributo="valor_del_atributo"]');
 ```
 En nuestro caso vamos a usar el atributo `href`, entonces nuestro selector se vera asi:
 ```javascript
 $('a[href="#home"]');
 ```
-Para que puedan probarlo, vamos a comentar en el archivo `js/index.js` **todas las inicializaciones**. Esto es, encuentren donde empiezan las inicializaciones (las llamadas del tipo `$('#guia-list')...) y comentenlas anteponiendo un `/*` y cerrando el comentario cuando terminan estas llamadas con un `*/`. De esta forma van a poder correr la aplicacion en el browser sin que tire errores y podemos ver como seleccionar estos elementos.
+Para que puedan probarlo, vamos a comentar en el archivo `js/index.js` **todas las inicializaciones**. Esto es, encuentren donde empiezan las inicializaciones (las llamadas del tipo `$('#guia-list')...`) y comentenlas anteponiendo un `/*` y cerrando el comentario cuando terminan estas llamadas con un `*/`. De esta forma van a poder correr la aplicacion en el browser sin que tire errores y podemos ver como seleccionar estos elementos.
 
-Ahora abran `index.html` en el browser, deberian tener la funcionalidad basica de navegacion con nuestros contenidos de ejemplo. Abran la consola y escriban el selector que pusimos arriba, fijense que les devuelve.
+Ahora abran `index.html` en el browser, deberian tener la funcionalidad basica de navegacion con los contenidos de ejemplo. Abran la consola y escriban el selector que pusimos arriba, deberia devolverles un array de 4 elementos que corresponden al selector. Por que 4? Porque tenemos un boton con ese `href` en 4 de nuestras paginas.
+
+Pero solo queremos que nos devuelva el boton que corresponde a la pagina `#revision`, entonces podemos usar el [segundo parametro de seleccion en jQuery](https://api.jquery.com/jQuery/#jQuery-selector-context): *context*. En resumidas palabras, el *context* es una manera de acotar donde vamos a buscar el elemento, en nuestro caso sera la *pagina* `#revision`:
+```
+$('a[href="#home"]', '#revision');
+```
+Vuelvan a probar este selector ahora y deberia devolverles solo uno de los elementos `<a>`. 
+
+## Inicializacion y funcionalidad
+Ahora que tenemos el boton que queriamos entonces podemos intervenirlo para que funcione como queremos:
+  * que no vaya directamente a la pagina `#home`
+  * que verifique el estado de la revision y si esta `isPlaying`, que detenga la reproduccion
+  * que resetee el estado de la revision
+  * finalmente que nos lleve a la *pagina* `#home`
+
+Entonces, dentro del handler de `pagecreate` agregamos primero nuestro selector y usamos `on()` para capturar el evento `click`:
+```javascript
+$('a[href="#revision"]').on('click', function(evt) {
+  // nuestro codigo aca
+});
+```
+Dentro vamos a cancelar el funcionamiento normal del evento y agregar la llamada a `revisionApi` para que detenga el funcionamiento y haga un reset:
+```javascript
+$('a[href="#revision"]').on('click', function(evt) {
+  evt.preventDefault(); // cancelar evento
+
+  if(revisionApi.isPlaying) {
+    revisionApi.stop();
+    revisionApi.reset();
+  }
+
+  //ir a #home
+  $.mobile.navigate('#home');
+});
+```
+Probar en el browser y luego, descomentando el codigo de inicializacion, en el dispositivo.
+
+Vamos a repetir un (procedimiento similar en `#interview`)[iRec-entrevista-backbutton]
