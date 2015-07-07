@@ -39,7 +39,7 @@ Nuevamente sucede que `revisionApi` tiene, ademas, un handler para cuando la rep
     console.log('media stop/played/rec success');
   },
 ```
-cambiarlo para que se vea asi (sacamos las 3 lineas que resetean los indicadores fuera del `if`):
+Los cambios son pocos: sacamos las 3 lineas que resetean los indicadores fuera del `if` y agregamos una llamada para cambiar todos los botones de *tag* al estado en el cual todavia no fueron escuchados:
 ```javascript
   onSuccess: function(){
     if(revisionApi.interval) {
@@ -48,6 +48,9 @@ cambiarlo para que se vea asi (sacamos las 3 lineas que resetean los indicadores
     revisionApi.currentTime.text("00:00");
     revisionApi.interval = null;
     revisionApi.isPlaying = false;
+
+    // volver los botones al color original
+    $('button.tag').css('background-color', revisionApi.colorTagPendiente);
 
     console.log('media stop/played/rec success');
   },
