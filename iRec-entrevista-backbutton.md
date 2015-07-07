@@ -45,7 +45,7 @@ A diferencia de la intervencion del boton volver de `#revision` aca solo debemos
 
 Entonces, en el handler de `pagecreate`, agregamos este codigo:
 ```javascript
-  $('a[href="#home"]', e.currentTarget).on('click',function(evt){
+  $('a[href="#home"]', '#interview').on('click',function(evt){
     if(recordApi.isRecording) {
       evt.preventDefault(); //prevenimos el efecto por default
       recordApi.stop();
