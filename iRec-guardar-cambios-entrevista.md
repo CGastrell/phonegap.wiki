@@ -94,17 +94,18 @@ A partir de este cambio, cuando agreguemos un *tag* en una revision, ya sabremos
 
 Asi lo dejamos hace unos minutos:
 ```javascript
-  $('a[href="#home"]', evt.currentTarget).on('click',function(e){
+  $('a[href="#home"]', '#revision').on('click',function(e){
     e.preventDefault();
 
     if(revisionApi.isPlaying) {
-      revisionApi.stop();
+      revisionApi.pausa();
+      revisionApi.reset();
     }
   });
 ```
 Ahora podemos empezar a reflejar los casos que definimos antes y, como vamos a trabajar con algo que no sabemos cuanto puede tardar, lo primero sera mostrar el *spinner*:
 ```javascript
-  $('a[href="#home"]', evt.currentTarget).on('click',function(e){
+  $('a[href="#home"]', '#revision').on('click',function(e){
     e.preventDefault();
     $.mobile.loading('show'); // <-- spinner
 
@@ -121,7 +122,7 @@ Ahora podemos empezar a reflejar los casos que definimos antes y, como vamos a t
 ```
 La parte facil es el codigo sin cambios:
 ```javascript
-  $('a[href="#home"]', evt.currentTarget).on('click',function(e){
+  $('a[href="#home"]', '#revision').on('click',function(e){
     e.preventDefault();
     $.mobile.loading('show'); // <-- spinner
 
@@ -141,7 +142,7 @@ La parte facil es el codigo sin cambios:
 ```
 Pero si hubo cambios queremos confirmar con el usuario, entonces usamos [confirm](http://www.w3schools.com/jsref/met_win_confirm.asp) que, si recuerdan, es como `alert()` y detiene el codigo hasta obtener un resultado. Entonces, si `revisionApi.dirty` es `true`, usamos `confirm` y almacenamos la respuesta en una variable `r`:
 ```javascript
-  $('a[href="#home"]', evt.currentTarget).on('click',function(e){
+  $('a[href="#home"]', '#revision').on('click',function(e){
     e.preventDefault();
     $.mobile.loading('show'); // <-- spinner
 
@@ -167,7 +168,7 @@ Pero si hubo cambios queremos confirmar con el usuario, entonces usamos [confirm
 ```
 Ya casi estamos. Ahora es tiempo de usar nuestras API's. Cuando hicimos `entrevistas` hicimos un metodo `entrevistas.guardarEntrevistas()`, que toma el *array* `entrevistas.lista` y lo guarda en el archivo de entrevistas `entrevistas.json`. Como los cambios que hacemos en la entrevista los hacemos por referencia significa que en `entrevistas.lista` ya tenemos los cambios, solo hay que guardarlos. Y como nos adelantamos y supusimos que esta podia ser una operacion que demore, `entrevistas.guardarEntrevistas()` es una funcion asincronica. Entonces, vamos a llamar a `entrevistas.guardarEntrevistas()` y le vamos a pasar un *callback* para ejecutar cuando termine:
 ```javascript
-  $('a[href="#home"]', evt.currentTarget).on('click',function(e){
+  $('a[href="#home"]', '#revision').on('click',function(e){
     e.preventDefault();
     $.mobile.loading('show'); // <-- spinner
 
@@ -198,7 +199,7 @@ Ya casi estamos. Ahora es tiempo de usar nuestras API's. Cuando hicimos `entrevi
 ```
 Y por ultimo, si el usuario quiere descartar los cambios, debemos re-inicializar entrevistas. Por que? Porque la entrevista que estabamos revisionando ya esta modificada y habra que cargarla de nuevo desde el archivo, entonces:
 ```javascript
-  $('a[href="#home"]', evt.currentTarget).on('click',function(e){
+  $('a[href="#home"]', '#revision').on('click',function(e){
     e.preventDefault();
     $.mobile.loading('show'); // <-- spinner
 
