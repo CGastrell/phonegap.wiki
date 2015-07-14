@@ -74,3 +74,4 @@
   1. [iRec:revision: Rew 10"](iRec-backTen-button)
   1. [iRec:revision: tag Go](iRec-seekbuttons)
   1. [iRec: limpieza](iRec-orphans)
+1. [Firmar un APK](Firmar-apk)
