@@ -2,7 +2,7 @@ Ahora que tenemos gran parte de la aplicacion y los conceptos de compilacion nec
 
 ## Firmar una app (APK)
 
-Para validar las aplicaciones en el store la aplicacion debe certificar que es nuestra. En el caso de las aplicaciones de Android esto puede hacerse directamente desde la computadora donde estamos trabajando. La firma estara basada en una serie de datos entre los cuales se halla la direccion de correo electronico que tenemos asociada a la cuenta de desarrollador.
+Para validar las aplicaciones en el store la aplicacion debe certificar que es nuestra. En el caso de las aplicaciones de Android esto puede hacerse directamente desde la computadora donde estamos trabajando. La firma estara basada en una serie de datos provistos dentro de una llave o *key*.
 
 Para firmar la aplicacion necesitaremos generar un *key* y para esto necesitamos utilizar la aplicacion *keytool*. La aplicacion *keytool* viene instalada con el paquete de Java Runtime Environment (JRE) que instalamos como parte de los requerimientos para poder desarrollar este curso. Es solo cuestion de saber donde encontrarla.
 
@@ -36,3 +36,12 @@ C:\Users\cg>dir "%JAVA_HOME%"
 18/04/2015  05:53 p.m.           110.114 THIRDPARTYLICENSEREADME-JAVAFX.txt
 18/04/2015  05:53 p.m.           178.403 THIRDPARTYLICENSEREADME.txt
 ```
+
+### Generar una *private key*
+La *private key* o llave privada es un archivo encriptado que representa la entidad responsable por la aplicacion, como una persona o una empresa. Se genera en base a algoritmos de encriptacion y no puede volver generarse una igual, si se pierde habra que firmar la aplicacion con otra llave.
+
+La llave se guarda de un *keystore* (key-store, va bien?)
+
+### *Keystore*
+El archivo *keystore* es un archivo binario que almacena una serie de *keys*, puede estar protegido por una clave y no debe perderse ya que, como mencionamos antes, si se pierde una *key* no puede generarse una igual.
+
