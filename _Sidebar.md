@@ -76,7 +76,7 @@
   1. [iRec: limpieza](iRec-orphans)
 1. [Firma de apps](Firmar-apps)
   1. [Android](Firmar-apk)
-    1. [Generacion de key](apk-keytook)
+    1. [Generacion de key](apk-keytool)
     1. [Firma de key](apk-jarsigner)
     1. [Alineacion de zip](apk-zipalign)
   1. [iOS](Firmar-iOS)
