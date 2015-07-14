@@ -1,12 +1,36 @@
 Ahora que tenemos gran parte de la aplicacion y los conceptos de compilacion necesitamos preparar nuestro compilador para firmar nuestra aplicacion para poder ser publicada.
 
-## Firmar una app (APK)
+El proceso de preparar la aplicacion para publicar, es decir, compilar un *release*, es muy distinto en los casos de **iOS** y **Android**.
 
-Para validar las aplicaciones en el store la aplicacion debe certificar que es nuestra. En el caso de las aplicaciones de Android esto puede hacerse directamente desde la computadora donde estamos trabajando. La firma estara basada en una serie de datos provistos dentro de una llave o *key*.
+## iOS
 
-Para firmar la aplicacion necesitaremos generar un *key* y para esto necesitamos utilizar la aplicacion *keytool*. La aplicacion *keytool* viene instalada con el paquete de Java Runtime Environment (JRE) que instalamos como parte de los requerimientos para poder desarrollar este curso. Es solo cuestion de saber donde encontrarla.
+En **iOS** el proceso es mas simple dado que esta asistido por la *IDE* de Apple, **XCode**. No solo es mas simple, casi no existe otra posibilidad (muy al estilo Apple).
 
-Otro requerimiento fue configurar correctamente la variable de entorno *JAVA_HOME*, la cual deberia apuntar a algo como `C:\Program Files\Java\jdk1.8.0_45`. Dentro de este directorio tendremos uno llamado `jre`, dentro de este se encuentra el directorio `bin` y, finalmente, dentro se encuentra `keytool.exe`.
+Cuando se quiere empezar el proceso de publicacion, en **XCode**, simplemente debemos generar los **certificados** en el sitio de desarrolladores de Apple y luego apretar un boton en **XCode**: Publicar al AppStore. El resto son tiempos de validacion y completar formularios.
+
+## Android
+
+En **Android** es toda otra historia. Por un lado podriamos usar el **Android Studio**, la par de **XCode** desarrollada por Google para facilitar estas tareas. Pero entender el proceso manual nos va a dar un panorama de que tiene que suceder para que la aplicacion este lista para publicar.
+
+Los pasos manuales en **Android** son:
+  * generar una *key* en base a una serie de datos nuestros. Esta *key* no puede ser duplicada **aun ingresando los mismos datos**
+  * firmar la aplicacion: significa embeberle la *key* en el archivo binario de la aplicacion compilada
+  * alinear la aplicacion compilada y firmada
+
+### Generacion de una *private key*
+La *private key* o llave privada es un archivo encriptado que representa la entidad responsable por la aplicacion, como una persona o una empresa. Se genera en base a algoritmos de encriptacion y no puede volver generarse una igual, si se pierde habra que firmar la aplicacion con otra llave.
+
+La llave se guarda en un archivo *keystore*
+
+#### *Keystore*
+El archivo *keystore* es un archivo binario que almacena una serie de *keys*, puede estar protegido por una clave y no debe perderse ya que, como mencionamos antes, si se pierde una *key* no puede generarse una igual.
+
+#### *Keytool*
+Necesitamos utilizar la aplicacion *keytool*. *keytool* viene con el paquete de Java Runtime Environment (JRE) que instalamos como parte de los requerimientos para poder desarrollar este curso. Es solo cuestion de saber donde encontrarla.
+
+Otro requerimiento fue configurar correctamente la variable de entorno *JAVA_HOME*. Esta representa la ruta a donde se encuentra instsalado JDK/JRE, deberia apuntar a algo como `C:\Program Files\Java\jdk1.8.0_45`. Dentro de este directorio tendremos uno llamado `jre`, dentro de este se encuentra el directorio `bin` y, finalmente, dentro se encuentra `keytool.exe`.
+
+----------
 
 Prueben en una ventana de comando (cmd):
 ```
@@ -37,20 +61,14 @@ C:\Users\cg>dir "%JAVA_HOME%"
 18/04/2015  05:53 p.m.           178.403 THIRDPARTYLICENSEREADME.txt
 ```
 
-### Generar una *private key*
-La *private key* o llave privada es un archivo encriptado que representa la entidad responsable por la aplicacion, como una persona o una empresa. Se genera en base a algoritmos de encriptacion y no puede volver generarse una igual, si se pierde habra que firmar la aplicacion con otra llave.
+----------
 
-La llave se guarda de un *keystore* (key-store, va bien?)
+Luego, el uso de *keytool* es:
 
-### *Keystore*
-El archivo *keystore* es un archivo binario que almacena una serie de *keys*, puede estar protegido por una clave y no debe perderse ya que, como mencionamos antes, si se pierde una *key* no puede generarse una igual.
-
-### Firma manual (usando keytool)
-Como vimos antes la aplicacion `keytool` se encuentra entre las herramientas de JRE. `keytool` generara una *key* y la almacenara en un *keystore* con el siguiente comando:
 ```
 keytool -genkey -v -keystore mi.keystore -alias alias_llave -keyalg RSA -keysize 2048 -validity 10000
 ```
-#### Parametros
+#### Descripcion de parametros
   * -genkey: keytool tiene varias aplicaciones, con este parametro indicamos que queremos generar una *key*
   * -v: verbose
   * -keystore *nombre de archivo.keystore*: usando este parametro podemos indicar el nombre del archivo *keystore* que se generara
