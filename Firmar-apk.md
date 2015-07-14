@@ -45,3 +45,21 @@ La llave se guarda de un *keystore* (key-store, va bien?)
 ### *Keystore*
 El archivo *keystore* es un archivo binario que almacena una serie de *keys*, puede estar protegido por una clave y no debe perderse ya que, como mencionamos antes, si se pierde una *key* no puede generarse una igual.
 
+### Firma manual (usando keytool)
+Como vimos antes la aplicacion `keytool` se encuentra entre las herramientas de JRE. `keytool` generara una *key* y la almacenara en un *keystore* con el siguiente comando:
+```
+keytool -genkey -v -keystore mi.keystore -alias alias_llave -keyalg RSA -keysize 2048 -validity 10000
+```
+#### Parametros
+  * -genkey: keytool tiene varias aplicaciones, con este parametro indicamos que queremos generar una *key*
+  * -v: verbose
+  * -keystore *nombre de archivo.keystore*: usando este parametro podemos indicar el nombre del archivo *keystore* que se generara
+  * -alias *nombre de alias*: cada llave almacenada en el *keystore* puede tener un alias, una manera de referirnos a esa llave
+  * -keyalg *algoritmo*: el algoritmo que se usara para generar la *key*, en este caso usamos RSA que es lo indicado por las guias de Google
+  * -keysize *tamaño*: es el tamaño en bits de la *key*
+  * -validity *dias*: cantidad de dias por los cuales sera valida la *key*
+
+En nuestro caso el comando sera algo como:
+```
+keytool -genkey -v -keystore irec.keystore -alias irec -keyalg RSA -keysize 2048 -validity 10000
+```
