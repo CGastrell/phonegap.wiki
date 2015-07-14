@@ -74,4 +74,9 @@
   1. [iRec:revision: Rew 10"](iRec-backTen-button)
   1. [iRec:revision: tag Go](iRec-seekbuttons)
   1. [iRec: limpieza](iRec-orphans)
-1. [Firmar un APK](Firmar-apk)
+1. [Firma de apps]
+  1. [Android](Firmar-apk)
+    1. [Generacion de key](apk-keytook)
+    1. [Firma de key](apk-jarsigner)
+    1. [Alineacion de zip](apk-zipalign)
+  1. [iOS](Firmar-iOS)
