@@ -77,7 +77,7 @@
 1. [Firma de apps](Firmar-apps)
   1. [Android](Firmar-apk)
   1. [Generacion de key](apk-keytool)
-    1. [Firma de key](apk-jarsigner)
+    1. [Firma de apk](apk-jarsigner)
     1. [Alineacion de zip](apk-zipalign)
     1. [Firmar con Phonegap](Firmar-phonegap)
   1. [iOS](Firmar-iOS)
