@@ -5,18 +5,21 @@ Los pasos manuales para firmar un aplicacion en **Android** son:
   * firmar la aplicacion: significa embeberle la *key* en el archivo binario de la aplicacion compilada
   * alinear la aplicacion compilada y firmada
 
-### Generacion de una *private key*
-La *private key* o llave privada es un archivo encriptado que representa la entidad responsable por la aplicacion, como una persona o una empresa. Se genera en base a algoritmos de encriptacion y no puede volver generarse una igual, si se pierde habra que firmar la aplicacion con otra llave.
+Los pasos con **Phonegap** son distintos, tal vez incluso mas complejos, pero a contrapartida solo necesitamos hacerlos una vez, luego quedaran listos para que la aplicacion se firme cuando querramos.
 
-La llave se guarda en un archivo *keystore*
+  * generar una *key* en base a una serie de datos nuestros. Esta *key* no puede ser duplicada **aun ingresando los mismos datos**
+  * indicar a *ant* donde se encuentra el *keystore*
+    * ant.properties
+  * indicar claves para el *keystore*
+    * custom_rules.xml
+    * secure.properties
 
-#### *Keystore*
-El archivo *keystore* es un archivo binario que almacena una serie de *keys*, puede estar protegido por una clave y no debe perderse ya que, como mencionamos antes, si se pierde una *key* no puede generarse una igual.
+En ambos casos es inevitable generar una *key* dentro de un *keystore*
 
-#### *Keytool*
-Necesitamos utilizar la aplicacion *keytool*. *keytool* viene con el paquete de Java Runtime Environment (JRE) que instalamos como parte de los requerimientos para poder desarrollar este curso. Es solo cuestion de saber donde encontrarla.
+Para estos pasos tendremos que utilizar herramientas provistas por JDK/JRE que es uno de los requerimientos para iniciar el curso.
 
 Otro requerimiento fue configurar correctamente la variable de entorno *JAVA_HOME*. Esta representa la ruta a donde se encuentra instsalado JDK/JRE, deberia apuntar a algo como `C:\Program Files\Java\jdk1.8.0_45`. Dentro de este directorio tendremos uno llamado `jre`, dentro de este se encuentra el directorio `bin` y, finalmente, dentro se encuentra `keytool.exe`.
+
 
 ----------
 
@@ -50,22 +53,3 @@ C:\Users\cg>dir "%JAVA_HOME%"
 ```
 
 ----------
-
-Luego, el uso de *keytool* es:
-
-```
-keytool -genkey -v -keystore mi.keystore -alias alias_llave -keyalg RSA -keysize 2048 -validity 10000
-```
-#### Descripcion de parametros
-  * -genkey: keytool tiene varias aplicaciones, con este parametro indicamos que queremos generar una *key*
-  * -v: verbose
-  * -keystore *nombre de archivo.keystore*: usando este parametro podemos indicar el nombre del archivo *keystore* que se generara
-  * -alias *nombre de alias*: cada llave almacenada en el *keystore* puede tener un alias, una manera de referirnos a esa llave
-  * -keyalg *algoritmo*: el algoritmo que se usara para generar la *key*, en este caso usamos RSA que es lo indicado por las guias de Google
-  * -keysize *tamaño*: es el tamaño en bits de la *key*
-  * -validity *dias*: cantidad de dias por los cuales sera valida la *key*
-
-En nuestro caso el comando sera algo como:
-```
-keytool -genkey -v -keystore irec.keystore -alias irec -keyalg RSA -keysize 2048 -validity 10000
-```
