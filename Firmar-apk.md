@@ -66,6 +66,8 @@ http://www.adamwadeharris.com/android-automation/
 
 http://developer.android.com/tools/publishing/app-signing.html
 
+http://developer.android.com/tools/publishing/preparing.html
+
 http://certificate.fyicenter.com/97_JDK_Keytool_How_to_Find_the_Java_Keytool_on_Windows.html
 
 http://docs.oracle.com/javase/6/docs/technotes/tools/solaris/keytool.html
