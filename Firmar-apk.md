@@ -18,8 +18,12 @@ En ambos casos es inevitable generar una *key* dentro de un *keystore*
 
 Para estos pasos tendremos que utilizar herramientas provistas por JDK/JRE que es uno de los requerimientos para iniciar el curso.
 
-Otro requerimiento fue configurar correctamente la variable de entorno *JAVA_HOME*. Esta representa la ruta a donde se encuentra instsalado JDK/JRE, deberia apuntar a algo como `C:\Program Files\Java\jdk1.8.0_45`. Dentro de este directorio tendremos uno llamado `jre`, dentro de este se encuentra el directorio `bin` y, finalmente, dentro se encuentra `keytool.exe`.
+Otro requerimiento fue configurar correctamente la variable de entorno *JAVA_HOME*. Esta representa la ruta a donde se encuentra instsalado JDK/JRE, deberia apuntar a algo como `C:\Program Files\Java\jdk1.8.0_45`.
 
+Dentro de este directorio tendremos uno llamado `jre` y otro `bin`. En estos directorios encontraremos las aplicaciones que necesitamos:
+  * keytool
+  * jarsigner
+  * zipalign
 
 ----------
 
