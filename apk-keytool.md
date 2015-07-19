@@ -29,6 +29,14 @@ En nuestro caso el comando sera algo como:
 keytool -genkey -v -keystore irec.keystore -alias irec -keyalg RSA -keysize 2048 -validity 10000
 ```
 
+Ahora bien, como vimos, la aplicacion *keytool* se encuentra en el paquete JDK/JRE, para ejecutarla necesitaremos tipear la ruta completa hasta el archivo `keytool.exe`. Para hacer las cosas mas faciles vamos generarnos un archivo *.bat* que ejecute toda la ruta por nosotros.
+
+Generen un archivo `keytool.bat` y peguen esto dentro:
+```
+"%JAVA_HOME%"\jre\bin\keytool %*
+```
+Basicamente lo que hace es ejecutar el archivo `keytool` y pasarle todos los parametros que indiquemos. De esta manera podemos ejecutar la linea que mencionabamos antes para poder obtener nuestra *key*.
+ 
 Si ejecutamos ese comando la aplicacion nos preguntara una serie de datos que debemos contestar lo mas preciso y prolijo posible. Algunos de estos datos son los que apareceran como detalles en el *store*.
 
 Una vez creado el archivo, pueden ver la informacion que contiene el keystore:
