@@ -1,0 +1,1 @@
+Un archivo *.apk* es un archivo *zip* con la extension cambiada. Dentro podemos encontrar nuestra aplicacion.
