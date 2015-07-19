@@ -1,0 +1,1 @@
+Ahora que tenemos nuestra *key* en un *keystore* habra que firmar la aplicacion. Para esto vamos a necesitar usar la aplicacion *jarsigner* que tambien se encuentra en el paquete JDK/JRE.
