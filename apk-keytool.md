@@ -1,6 +1,6 @@
 
 ### Generacion de una *private key*
-La *private key* o llave privada es un archivo encriptado que representa la entidad responsable por la aplicacion, como una persona o una empresa. Se genera en base a algoritmos de encriptacion y no puede volver generarse una igual, si se pierde habra que firmar la aplicacion con otra llave.
+La *private key*, o llave privada, es un archivo encriptado que representa la entidad responsable por la aplicacion, como una persona o una empresa. Se genera en base a algoritmos de encriptacion y no puede volver generarse una igual, si se pierde habra que firmar la aplicacion con otra llave.
 
 La llave se guarda en un archivo *keystore*
 
@@ -27,4 +27,11 @@ keytool -genkey -v -keystore mi.keystore -alias alias_llave -keyalg RSA -keysize
 En nuestro caso el comando sera algo como:
 ```
 keytool -genkey -v -keystore irec.keystore -alias irec -keyalg RSA -keysize 2048 -validity 10000
+```
+
+Si ejecutamos ese comando la aplicacion nos preguntara una serie de datos que debemos contestar lo mas preciso y prolijo posible. Algunos de estos datos son los que apareceran como detalles en el *store*.
+
+Una vez creado el archivo, pueden ver la informacion que contiene el keystore:
+```
+keytool -list -rfc -keystore [NOMBRE_DEL_ARCHIVO_KEYSTORE]
 ```
