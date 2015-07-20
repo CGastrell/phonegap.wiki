@@ -58,6 +58,29 @@ C:\Users\cg>dir "%JAVA_HOME%"
 
 ----------
 
+## Que .apk?
+
+Hasta ahora siempre ejecutamos la aplicacion contra el telefono. Es decir:
+```
+phonegap run android
+```
+compila la aplicacion por nosotros y la envia al telefono para que podamos verla funcionando. Sin embargo el proceso esta simplificado y lo que realmente hace es ejecutar:
+```
+phonegap build android --debug
+phonegap run --device
+```
+Ahora bien, para firmar la aplicacion necesitaremos el archivo *.apk* preparado para produccion, para esto instruimos al compilador que queremos un **release**:
+```
+phonegap build android --release
+```
+Con este parametro el compilador `ant` procesa el codigo para nuestra aplicacion y guarda el archivo *.apk* de la aplicacion generada en:
+```
+platforms/android/ant-build/CordovaApp-release-unsigned.apk
+```
+Como se puede deducir por el nombre, si bien la aplicacion fue generada para un *release*, permanece sin firmar (unsigned).
+
+Este es el archivo que vamos a usar para los siguientes procedimientos de [firmar la aplicacion](apk-jarsigner) y [alinear el archivo binario (zip)](apk-zipalign).
+
 #### Referencias
 
 http://www.adamwadeharris.com/sign-publish-phonegap-app-google-play-store-windows/
