@@ -81,6 +81,8 @@ Como se puede deducir por el nombre, si bien la aplicacion fue generada para un 
 
 Este es el archivo que vamos a usar para los siguientes procedimientos de [firmar la aplicacion](apk-jarsigner) y [alinear el archivo binario (zip)](apk-zipalign).
 
+Si bien los siguientes pasos no son necesarios [automatizando la firma del archivo .apk a traves de Phonegap y ant](Firmar-phonegap), la ubicacion del archivo sera la misma solo que con distinto nombre.
+
 #### Referencias
 
 http://www.adamwadeharris.com/sign-publish-phonegap-app-google-play-store-windows/
