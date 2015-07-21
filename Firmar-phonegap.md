@@ -22,6 +22,117 @@ Vamos a referirnos a estos archivos por la ruta **relativa** al directorio del p
     \---www
 ```
 
+### build.xml
+El archivo `build.xml` tiene una serie de instrucciones para el compilador. Dentro de `build.xml` existen (y debemos verificar) 2 *nodos* XML que hacen referencia a archvivos: `ant.properties` y `custom_rules.xml`.
+
+#### Ubicacion
+El archivo `build.xml` se encuentra en `platforms/android/build.xml`:
+```
++---irec
+    +---.cordova
+    +---hooks
+    +---platforms
+    |   \---android
+    |       |   ant.properties
+    |       |   custom_rules.xml
+    |       \   build.xml <-- archivo
+    +---plugins
+    \---www
+```
+#### Contenido
+Dentro del archivo `build.xml` deberiamos tener estas 2 lineas que hacen referencia a los archivos que antes mencionamos (no necesariamente estaran juntas):
+```xml
+<property file="ant.properties" />
+<import file="custom_rules.xml" optional="true" />
+```
+Si no existe alguna de esas 2 lineas, copienlas. Estas lineas son *nodos* XML de segundo nivel, se ubican dentro del *nodo* principal `<project>`.
+
+### ant.properties
+El archivo `ant.properties` que se menciona en `build.xml` guarda la ubicacion del archivo *keystore* y el *key alias* que queremos usar para que el compilador (`ant`) pueda encontrarlo.
+
+#### Ubicacion
+Este archivo no suele estar creado de antemano, hay que crearlo. Podemos cambiar su ubicacion, pero por defecto `ant` lo buscara en el directorio `platforms/android`:
+```
++---irec
+    +---.cordova
+    +---hooks
+    +---platforms
+    |   \---android
+    |       |   ant.properties <-- archivo
+    |       |   custom_rules.xml
+    |       \   build.xml
+    +---plugins
+    \---www
+```
+#### Contenido
+El contenido de `ant.properties` es texto simple. Asumiendo que nuestro *keystore* se llama `irec.keystore` y el *key alias* es `irec` el archivo deberia verse asi:
+```
+key.store=../../irec.keystore
+key.alias=irec
+```
+**Noten** que la ruta al *keystore* esta expresada como una ruta *relativa* a la posicion del archivo `ant.properties`. Si bien no llegamos aun al archivo *keystore* sabemos que se encuentra a la par del directorio `www`. Entonces, partiendo desde donde se encuentra `ant.properties` vemos que *subiendo* 2 niveles deberia encontrarse el archivo *keystore*:
+```
+irec/platforms/android/ant.properties
+    ^         ^       ^
+    |         |       | Directorio actual
+    |         |
+    |         | subiendo un directorio con ../
+    |
+    | subiendo 2 directorios con ../../
+```
+
+### custom_rules.xml
+El archivo `custom_rules.xml` es un archivo opcional para cargar, justamente, reglas customizadas para el compilador.
+
+#### Ubicacion
+El archivo `custom_rules.xml` se ubica a la par de `ant.properties` en el directorio `platforms/android`:
+```
++---irec
+    +---.cordova
+    +---hooks
+    +---platforms
+    |   \---android
+    |       |   ant.properties
+    |       |   custom_rules.xml <-- archivo
+    |       \   build.xml
+    +---plugins
+    \---www
+```
+#### Contenido
+El archivo ya existe y tiene contenido que los creadores de Cordova pusieron ahi para hacernos la vida mas facil. Al igual que `build.xml` tiene un *nodo* principal `<project>`. Dentro de ese nodo principal debemos agregar un *nodo*:
+```xml
+<property file="../../secure.properties" />
+```
+Como ya vimos en `ant.properties` este es un *nodo* para indicar que debe usarse un archivo. En este caso es un archivo que se ubica en `../../secure.properties`. Como vimos antes, esta es una ruta relativa que nos ubica en el directorio *raiz* de nuestro proyecto.
+
+### secure.properties
+El archivo `secure.properties` va a contener las claves para poder acceder al *keystore* y al *key alias*.
+
+#### Ubicacion
+Inicialmente no existe, asi que crearemos este archivo a la par de `irec.keystore`. Como vimos antes, el archivo *keystore* deberia estar en el directorio *raiz* de nuestro proyecto:
+```
++---irec
+    |   config.xml
+    |   icon.png
+    |   irec.keystore
+    |   jarsigner.bat
+    |   keytool.bat
+    |   secure.properties  <--- archivo
+    |   zipalign.bat
+    +---.cordova
+    +---hooks
+    +---platforms
+    +---plugins
+    \---www
+```
+
+#### Contenido
+Al igual que `ant.properties`, este es un archivo de texto simple con definicion de variables. En este caso vamos a completarlo con las claves para acceder al *keystore* y *key alias*:
+```
+key.store.password=ireccurso
+key.alias.password=ireccurso
+```
+
 ### Keystore
 El archivo *keystore*, que a esta altura deberia llamarse `irec.keystore`, ya saben que es y que tiene dentro. Estara (o deberia estar) en el directorio *raiz* del proyecto, es decir, a la misma altura que el directorio `www`:
 ```
@@ -39,52 +150,7 @@ El archivo *keystore*, que a esta altura deberia llamarse `irec.keystore`, ya sa
     +---plugins
     \---www
 ```
-### build.xml
-El archivo `build.xml` tiene una serie de instrucciones para el compilador. Dentro de `build.xml` necesitamos verificar que el compilador este buscando 2 archivos: `ant.properties` y `custom_rules.xml`. El archivo `build.xml` se encuentra en `platforms/android/build.xml`:
-```
-+---irec
-    +---.cordova
-    +---hooks
-    +---platforms
-    |   \---android
-    |       |   ant.properties
-    |       |   custom_rules.xml
-    |       \   build.xml <-- archivo
-    +---plugins
-    \---www
-```
 
-### ant.properties
-El archivo `ant.properties` guarda la ubicacion del archivo `irec.keystore` y el *alias* que queremos usar para que el compilador (*ant*) pueda encontrarlo.
 
-Este archivo no suele estar creado de antemano, hay que crearlo. Podemos cambiar su ubicacion, pero por defecto `ant` lo buscara en el directorio `platforms/android`:
-```
-+---irec
-    +---.cordova
-    +---hooks
-    +---platforms
-    |   \---android
-    |       |   ant.properties <-- archivo
-    |       |   custom_rules.xml
-    |       \   build.xml
-    +---plugins
-    \---www
-```
 
-### secure.properties
-Crearemos este archivo a la par de `irec.keystore`, inicialmente vacio. Este archivo tendra nuestro password para el *keystore* y el *alias* que lleva dentro (*key*). **No tiene que estar incluido en el repositorio** a menos que el repositorio sea privado:
-```
-+---irec
-    |   config.xml
-    |   icon.png
-    |   irec.keystore
-    |   jarsigner.bat
-    |   keytool.bat
-    |   secure.properties  <--- este archivo
-    |   zipalign.bat
-    +---.cordova
-    +---hooks
-    +---platforms
-    +---plugins
-    \---www
-```
+
