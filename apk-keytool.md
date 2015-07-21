@@ -24,20 +24,22 @@ keytool -genkey -v -keystore mi.keystore -alias alias_llave -keyalg RSA -keysize
   * -keysize *tamaño*: es el tamaño en bits de la *key*
   * -validity *dias*: cantidad de dias por los cuales sera valida la *key*
 
+
+Ahora bien, como vimos, la aplicacion *keytool* se encuentra en el paquete JDK/JRE, para ejecutarla necesitaremos tipear la ruta completa hasta el archivo `keytool.exe`. Para hacer las cosas mas faciles vamos generarnos un archivo *.bat* que ejecute toda la ruta por nosotros.
+
+**Generen** un archivo `keytool.bat` en el directorio raiz del proyecto (donde se encuentra `www`) y peguen esto dentro:
+```
+"%JAVA_HOME%"\jre\bin\keytool %*
+```
+Basicamente lo que hace es ejecutar el archivo `keytool` y pasarle todos los parametros que indiquemos. De esta manera podemos ejecutar la linea que mencionabamos antes para poder obtener nuestra *key*. Ahora podemos ejecutar `keytool.exe` directamente desde nuestro proyecto.
+ 
 En nuestro caso el comando sera algo como:
 ```
 keytool -genkey -v -keystore irec.keystore -alias irec -keyalg RSA -keysize 2048 -validity 10000
 ```
+Si ejecutamos este comando la aplicacion nos preguntara una serie de datos que debemos contestar lo mas preciso y prolijo posible. Algunos de estos datos son los que apareceran como detalles en el *store*.
 
-Ahora bien, como vimos, la aplicacion *keytool* se encuentra en el paquete JDK/JRE, para ejecutarla necesitaremos tipear la ruta completa hasta el archivo `keytool.exe`. Para hacer las cosas mas faciles vamos generarnos un archivo *.bat* que ejecute toda la ruta por nosotros.
-
-Generen un archivo `keytool.bat` y peguen esto dentro:
-```
-"%JAVA_HOME%"\jre\bin\keytool %*
-```
-Basicamente lo que hace es ejecutar el archivo `keytool` y pasarle todos los parametros que indiquemos. De esta manera podemos ejecutar la linea que mencionabamos antes para poder obtener nuestra *key*.
- 
-Si ejecutamos ese comando la aplicacion nos preguntara una serie de datos que debemos contestar lo mas preciso y prolijo posible. Algunos de estos datos son los que apareceran como detalles en el *store*.
+A traves de las preguntas hay 2 ocasiones en las cuales nos pedira un *password*. Uno sera para el *key alias* que estamos generando dentro del *keystore*, y la otra sera para el *key alias*. **Deben recordar** estos passwords y para que estemos de acuerdo, usaremos `ireccurso` en ambas ocasiones.
 
 Una vez creado el archivo, pueden ver la informacion que contiene el keystore:
 ```
