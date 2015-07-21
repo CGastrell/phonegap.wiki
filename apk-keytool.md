@@ -45,3 +45,5 @@ Una vez creado el archivo, pueden ver la informacion que contiene el keystore:
 ```
 keytool -list -rfc -keystore [NOMBRE_DEL_ARCHIVO_KEYSTORE]
 ```
+
+Terminado este paso podemos ver como [firmar la aplicacion manualmente](apk-jarsigner) o [a traves de Phonegap](Firmar-phonegap)
