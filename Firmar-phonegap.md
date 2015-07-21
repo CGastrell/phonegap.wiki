@@ -22,6 +22,8 @@ Vamos a referirnos a estos archivos por la ruta **relativa** al directorio del p
     \---www
 ```
 
+---------
+
 ### build.xml
 El archivo `build.xml` tiene una serie de instrucciones para el compilador. Dentro de `build.xml` existen (y debemos verificar) 2 *nodos* XML que hacen referencia a archvivos: `ant.properties` y `custom_rules.xml`.
 
@@ -46,6 +48,8 @@ Dentro del archivo `build.xml` deberiamos tener estas 2 lineas que hacen referen
 <import file="custom_rules.xml" optional="true" />
 ```
 Si no existe alguna de esas 2 lineas, copienlas. Estas lineas son *nodos* XML de segundo nivel, se ubican dentro del *nodo* principal `<project>`.
+
+---------
 
 ### ant.properties
 El archivo `ant.properties` que se menciona en `build.xml` guarda la ubicacion del archivo *keystore* y el *key alias* que queremos usar para que el compilador (`ant`) pueda encontrarlo.
@@ -81,6 +85,8 @@ irec/platforms/android/ant.properties
     | subiendo 2 directorios con ../../
 ```
 
+---------
+
 ### custom_rules.xml
 El archivo `custom_rules.xml` es un archivo opcional para cargar, justamente, reglas customizadas para el compilador.
 
@@ -104,6 +110,8 @@ El archivo ya existe y tiene contenido que los creadores de Cordova pusieron ahi
 <property file="../../secure.properties" />
 ```
 Como ya vimos en `ant.properties` este es un *nodo* para indicar que debe usarse un archivo. En este caso es un archivo que se ubica en `../../secure.properties`. Como vimos antes, esta es una ruta relativa que nos ubica en el directorio *raiz* de nuestro proyecto.
+
+---------
 
 ### secure.properties
 El archivo `secure.properties` va a contener las claves para poder acceder al *keystore* y al *key alias*.
@@ -133,6 +141,8 @@ key.store.password=ireccurso
 key.alias.password=ireccurso
 ```
 
+---------
+
 ### Keystore
 El archivo *keystore*, que a esta altura deberia llamarse `irec.keystore`, ya saben que es y que tiene dentro. Estara (o deberia estar) en el directorio *raiz* del proyecto, es decir, a la misma altura que el directorio `www`:
 ```
@@ -151,6 +161,9 @@ El archivo *keystore*, que a esta altura deberia llamarse `irec.keystore`, ya sa
     \---www
 ```
 
+---------
 
+## Phonegap build
+Como vimos al principio
 
 
