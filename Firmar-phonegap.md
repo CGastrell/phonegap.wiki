@@ -164,6 +164,21 @@ El archivo *keystore*, que a esta altura deberia llamarse `irec.keystore`, ya sa
 ---------
 
 ## Phonegap build
-Como vimos al principio
+Como vimos al principio para compilar la aplicacion para produccion el comando que corremos es:
+```
+phonegap build android --release
+```
+Cuando lo hicimos la ultima vez todavia no teniamos configurado el compilador para que pueda firmar la aplicacion, asi que lo unico que nos generaba era el archivo *.apk* sin firmar (unsigned).
 
+Si ahora volvemos a correr ese comando (y todo esta bien) al final del proceso tendremos un archivo *.apk* listo para publicar. Como el compilador es generoso nos deja todas las versiones del archivo: sin alinear, sin firmar, firmada y alineada. Estos archivos estan en el directorio `platforms/android/ant-build`:
 
+```
+21/07/2015  12:05 a.m.         3.412.033 CordovaApp-release-unaligned.apk
+21/07/2015  12:05 a.m.         3.391.982 CordovaApp-release-unsigned.apk
+21/07/2015  12:05 a.m.               428 CordovaApp-release-unsigned.apk.d
+21/07/2015  12:05 a.m.         3.412.255 CordovaApp-release.apk
+21/07/2015  12:05 a.m.         3.212.341 CordovaApp.ap_
+21/07/2015  12:05 a.m.            44.368 CordovaApp.ap_.d
+```
+
+El archivo que queremos es `CordovaApp-release.apk`. Ahora solo tenemos que encontrar una manera de hacerlo llegar al telefono y ejecutarlo/instalarlo.
