@@ -2,7 +2,7 @@
 
 Asi que... que es el archivo `config.xml` que esta en el raiz del proyecto?
 
-Como vimos cuando estabamos firmando la aplicacion, gran parte de la mecanica del compilador usa archivos `XML`. Los `XML` estan son mas ampliamente aceptados que otros formatos de documentos jerarquizados, y fue la eleccion de la gente de Phonegap para generar un archivo que pudiera reglamentar y configurar una aplicacion ante cualquiera de los compiladores: ant (android), XCode (Mac), VisualStudio (Microsoft)
+Como vimos cuando estabamos firmando la aplicacion, gran parte de la mecanica del compilador usa archivos `XML`. Los `XML` son mas ampliamente aceptados que otros formatos de documentos jerarquizados, y fue la eleccion de la gente de Phonegap para generar un archivo que pudiera reglamentar y configurar una aplicacion ante cualquiera de los compiladores: ant (android), XCode (Mac), VisualStudio (Microsoft)
 
 Dentro tiene un documento XML conformado por configuraciones y opciones para los aspectos basicos de la aplicacion. En su forma mas basica el `config.xml` se ve asi:
 ```xml
