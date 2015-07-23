@@ -59,6 +59,9 @@ Si vemos la configuracion basica:
 ```
 
 #### Nodos
+
+---------
+
 ##### widget
 Nodo *top level* o principal, lleva estas propiedades:
   * `id` - *{String}*: el bendito `id` que les hice poner en todas las aplicaciones que hicimos. Es un FQCN (*Fully Qualified Class Name*) y se define como una propiedad del tag `widget`. Es lo que va a identificar la aplicacion en el dispositivo, sirve para que tanto el dispositivo como el store identifiquen univocamente nuestra aplicacion. Si otra aplicacion apareciera con el mismo `id` significaria que es un update o reemplazo de la primera. Ej: `com.microsoft.internetexplorer`, `ar.gob.gcba.dgeyc`, `com.codenautas.interviewrecorder`
@@ -81,19 +84,29 @@ Por lo general no es necesario, cuando aparece es porque el compilador online de
 ##### name
 Configura un valor *String* que representa el nombre visible de la aplicacion. Es el nombre que aparecera en el store y bajo el icono cuando lo veamos en el dispositivo
 
+----------
+
 ##### description
 Configura un valor *String* que representa la descripcion de la aplicacion. No recuerdo donde verla en el dispositivo, pero es utilizada por el store para describirla.
+
+----------
 
 ##### author
 Configura un valor *String* que representa el nombre o identificacion del autor. Puede llevar 2 propiedades
   * `email`- *{Email/String}*: la direccion de correo electronico del autor
   * `href` - *{URL/String}*: el sitio web/dominio del autor
 
+----------
+
 ##### content
 Es un nodo sin valor, solo configura la propiedad `src` como el archivo que va a usar para el contenido inicial de la aplicacion. Es es, indefectiblemente para aplicaciones de Phonegap, `index.html`
 
+----------
+
 ##### access origin
 Indica que sitios podra consultar la aplicacion. Por defecto se configura con un asterisco (\*) indicando que puede consultar cualquier sitio de internet.
+
+----------
 
 ##### preference
 Luego de la configuracion basica aparecen los tag `preference`. Estos son tags que solo definen pares de variables/valores a traves de 2 propiedades:
@@ -107,6 +120,8 @@ La documentacion de Cordova hace la distincion de `FullScreen` y `Orientation` c
 ```
 Se supone que el resto son para plataformas especificas o para *mas de una plataforma* pero no para todas.
 
+----------
+
 ##### platform
 El tag `platform` se usa para englobar tags `preference` que queremos para alguna plataforma especifica. Por ejemplo podriamos querer que en Android se ve *FullScreen*, pero no asi en iOS:
 ```xml
@@ -117,7 +132,9 @@ El tag `platform` se usa para englobar tags `preference` que queremos para algun
     <preference name="Fullscreen" value="false" />
   </platform>
 ```
-Principalmente vamos a utilizar este tipo de preferencias selectivas cuando estemos configurando los iconos y splashes.
+Principalmente vamos a utilizar este tipo de preferencias selectivas cuando estemos configurando los [iconos](Iconos-publicacion) y [splashes](Splash-publicacion).
+
+----------
 
 ##### icon
 Define el icono para utilizar para la aplicacion. Por defecto se Phonegap lo configura como:
@@ -140,6 +157,8 @@ Cada una representa una resolucion de pantalla *aproximada*, luego lo veremos en
 **iOS**
 
 Para plataformas iOS podemos proveer la dimension del icono a traves de las propiedades ancho (`width`) y alto (`height`)
+
+----------
 
 ##### splash
 Al igual que el tag `icon`, el tag `splash` define cuales van a ser las splashes de nuestra aplicacion (la pantalla que aparece mientras la aplicacion se carga) a traves de la propiedad `src`.
