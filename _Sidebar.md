@@ -85,4 +85,3 @@
   1. [Config.xml](Config-xml)
   1. [Iconos](Iconos-publicacion)
   1. [Splash](Splash-publicacion)
-  1. [Plugins y permisos](Plugins-y-permisos)
