@@ -95,5 +95,80 @@ Es un nodo sin valor, solo configura la propiedad `src` como el archivo que va a
 ##### access origin
 Indica que sitios podra consultar la aplicacion. Por defecto se configura con un asterisco (\*) indicando que puede consultar cualquier sitio de internet.
 
+#### preference
+Luego de la configuracion basica aparecen los tag `preference`. Estos son tags que solo definen pares de variables/valores a traves de 2 propiedades:
+  * `name`: el nombre de la variable o configuracion
+  * `value`: el valor que se le va a asignar a la variable
 
-Ref: [The Config.xml](https://cordova.apache.org/docs/en/4.0.0/config_ref_index.md.html#The%20config.xml%20File)
+La documentacion de Cordova hace la distincion de `FullScreen` y `Orientation` como *globales*, refiriendose a que se aplican a todas las plataformas:
+```xml
+  <preference name="orientation" value="default" />
+  <preference name="fullscreen" value="true" />
+```
+Se supone que el resto son para plataformas especificas o para *mas de una plataforma* pero no para todas.
+
+#### platform
+El tag `platform` se usa para englobar tags `preference` que queremos para alguna plataforma especifica. Por ejemplo podriamos querer que en Android se ve *FullScreen*, pero no asi en iOS:
+```xml
+  <platform name="android">
+    <preference name="Fullscreen" value="true" />
+  </platform>
+  <platform name="ios">
+    <preference name="Fullscreen" value="false" />
+  </platform>
+```
+Principalmente vamos a utilizar este tipo de preferencias selectivas cuando estemos configurando los iconos y splashes.
+
+#### icon
+Define el icono para utilizar para la aplicacion. Por defecto se Phonegap lo configura como:
+```xml
+    <icon src="icon.png" />
+```
+Basicamente el tag `icon` solo recibe la propiedad `src`, que es el path al icono que queremos usar. Si miramos en el `config.xml` que nos deja Phonegap vemos que tenemos un monton de iconos con propiedades extra: `gap:platform` y `gap:qualifier`. Estas 2 propiedades solo sirven usando el servicio de compilacion *PhonegapBuild*, para nosotros no tienen ningun efecto. Veremos mas en detalle en la [seccion de iconos](Iconos-publicacion).
+
+##### density
+El tag `icon` puede llevar la propiedad `density` para los iconos que son para Android. *Density* representa la densidad de *pixels por pulgada* que soporta la pantalla del dispositivo. Las densidades *conocidas* hasta el momento son:
+  * `ldpi`: Low Density Per Inch, baja resollucion
+  * `mdpi`: Medium DPI, media resolucion
+  * `hdpi`: High DPI, alta resolucion
+  * `xhdpi`: Xtra High DPI ... (empieza la fruta)
+  * `xxhdpi`: Xtra Xtra High DPI
+  * `xxxhdpi`: Al infinito y mas alla
+Cada una representa una resolucion de pantalla *aproximada*, luego lo veremos en detalle.
+
+##### width y height
+Para plataformas iOS podemos proveer la dimension del icono a traves de ancho (width) y alto (height)
+
+#### splash
+Al igual que el tag `icon`, el tag `splash` define cuales van a ser las splashes de nuestra aplicacion (la pantalla que aparece mientras la aplicacion se carga) a traves de la propiedad `src`.
+
+Van a notar que en nuestro `config.xml` estos tags estan cambiados por algo como:
+```xml
+<gap:splash gap:platform="android" gap:qualifier="port-ldpi" src="www/res/screen/android/screen-ldpi-portrait.png" />
+```
+Nuevamente, estos tags con prefijo `gap:` (tanto los tags como las propiedades) no tendran ningun efecto.
+
+Las propiedades del tag `splash` son iguales a las del tag `icon` con la diferencia que los valores para la propiedad `density` llevan por delante los prefijos:
+  * `land-`: indica el splash es para cuando el dispositivo esta *landscape* (horizontal). Ej: land-hdpi, land-ldpi, etc
+  * `port-`: indica que el splash es para utilizar en *portrait* (vertical). Ej: port-ldpi, port-xxhdpi, etc.
+
+Esta excepcion no existe para las plataformas iOS ya que indicamos las dimensiones en ancho y alto y el dispositivo sabra cual tiene que usar en cada caso.
+
+
+### Resumen
+Por lo general las cosas configurables a traves de tags `preference` son estandar, no necesitamos cambiarlas, pero puede haber ocasiones en que tengamos que configurar algo de manera especial y estos tags van a ser el primer lugar para mirar.
+
+
+### Aclaracion:
+
+A medida que avanzan las versiones de:
+  * Phonegap
+  * Cordova
+  * Android
+  * iOS
+  * WindowsPhone
+hay documentacion que queda vieja, hay features que las plataformas ya no soportan, o features nuevos de las plataformas que no hay manera de configurar porque Cordova todavia no implemento la manera. Esto lo menciono porque muchas veces va a pasar que intentan configurar algo y no responde como deberia, ante la duda, siempre Google.
+
+A continuacion vamos a ver como configurar correctamente los [iconos](Iconos-publicacion) y [splashes](Splash-publicacion)
+
+Ref: [The Config.xml](https://cordova.apache.org/docs/en/4.0.0/config_ref_index.md.html)
