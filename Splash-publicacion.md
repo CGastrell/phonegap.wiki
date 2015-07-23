@@ -52,8 +52,15 @@ Y dentro vamos a incluir tags `splash` a cada uno de las imagenes que descargaro
   <splash src="www/res/screen/android/screen-mdpi-portrait.png" density="port-mdpi"/>
   <splash src="www/res/screen/android/screen-hdpi-portrait.png" density="port-hdpi"/>
   <splash src="www/res/screen/android/screen-xhdpi-portrait.png" density="port-xhdpi"/>
+
+  <splash src="www/res/screen/android/screen-hdpi-landscape.png" density="land-hdpi"/>
+  <splash src="www/res/screen/android/screen-ldpi-landscape.png" density="land-ldpi"/>
+  <splash src="www/res/screen/android/screen-mdpi-landscape.png" density="land-mdpi"/>
+  <splash src="www/res/screen/android/screen-xhdpi-landscape.png" density="land-xhdpi"/>
+
 </platform>
 ```
+Si bien nosotros no copiamos nuevas imagenes para *landscape*, a partir de que usamos el plugin vamos a necesitar indicar donde estan esas imagenes. El proyecto ya las tiene, son las imagenes de Cordova que ven cuando arranca la aplicacion, aca solo estamos siendo explicitos para que no genere errores.
 
 ## org.apache.cordova.splashscreen
 [Documentacion](https://github.com/apache/cordova-plugin-splashscreen)
