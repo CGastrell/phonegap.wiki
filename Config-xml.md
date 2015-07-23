@@ -59,7 +59,7 @@ Si vemos la configuracion basica:
 ```
 
 #### Nodos
-##### Widget
+##### widget
 Nodo *top level* o principal, lleva estas propiedades:
   * `id` - *{String}*: el bendito `id` que les hice poner en todas las aplicaciones que hicimos. Es un FQCN (*Fully Qualified Class Name*) y se define como una propiedad del tag `widget`. Es lo que va a identificar la aplicacion en el dispositivo, sirve para que tanto el dispositivo como el store identifiquen univocamente nuestra aplicacion. Si otra aplicacion apareciera con el mismo `id` significaria que es un update o reemplazo de la primera. Ej: `com.microsoft.internetexplorer`, `ar.gob.gcba.dgeyc`, `com.codenautas.interviewrecorder`
   * `version` - *{SemVer String}*: es un texto, pero con formato de *versionamiento semantico* ([SemVer](http://semver.org/)). Esto es, basicamente, un numero que representa una version especifica de una aplicacion o software. El primer digito es la version *major*, el segundo es el *minor* y el tercero representa el *patch*.
@@ -95,7 +95,7 @@ Es un nodo sin valor, solo configura la propiedad `src` como el archivo que va a
 ##### access origin
 Indica que sitios podra consultar la aplicacion. Por defecto se configura con un asterisco (\*) indicando que puede consultar cualquier sitio de internet.
 
-#### preference
+##### preference
 Luego de la configuracion basica aparecen los tag `preference`. Estos son tags que solo definen pares de variables/valores a traves de 2 propiedades:
   * `name`: el nombre de la variable o configuracion
   * `value`: el valor que se le va a asignar a la variable
@@ -107,7 +107,7 @@ La documentacion de Cordova hace la distincion de `FullScreen` y `Orientation` c
 ```
 Se supone que el resto son para plataformas especificas o para *mas de una plataforma* pero no para todas.
 
-#### platform
+##### platform
 El tag `platform` se usa para englobar tags `preference` que queremos para alguna plataforma especifica. Por ejemplo podriamos querer que en Android se ve *FullScreen*, pero no asi en iOS:
 ```xml
   <platform name="android">
@@ -119,14 +119,15 @@ El tag `platform` se usa para englobar tags `preference` que queremos para algun
 ```
 Principalmente vamos a utilizar este tipo de preferencias selectivas cuando estemos configurando los iconos y splashes.
 
-#### icon
+##### icon
 Define el icono para utilizar para la aplicacion. Por defecto se Phonegap lo configura como:
 ```xml
     <icon src="icon.png" />
 ```
 Basicamente el tag `icon` solo recibe la propiedad `src`, que es el path al icono que queremos usar. Si miramos en el `config.xml` que nos deja Phonegap vemos que tenemos un monton de iconos con propiedades extra: `gap:platform` y `gap:qualifier`. Estas 2 propiedades solo sirven usando el servicio de compilacion *PhonegapBuild*, para nosotros no tienen ningun efecto. Veremos mas en detalle en la [seccion de iconos](Iconos-publicacion).
 
-##### density
+**Android**
+
 El tag `icon` puede llevar la propiedad `density` para los iconos que son para Android. *Density* representa la densidad de *pixels por pulgada* que soporta la pantalla del dispositivo. Las densidades *conocidas* hasta el momento son:
   * `ldpi`: Low Density Per Inch, baja resollucion
   * `mdpi`: Medium DPI, media resolucion
@@ -136,10 +137,11 @@ El tag `icon` puede llevar la propiedad `density` para los iconos que son para A
   * `xxxhdpi`: Al infinito y mas alla
 Cada una representa una resolucion de pantalla *aproximada*, luego lo veremos en detalle.
 
-##### width y height
-Para plataformas iOS podemos proveer la dimension del icono a traves de ancho (width) y alto (height)
+**iOS**
 
-#### splash
+Para plataformas iOS podemos proveer la dimension del icono a traves de las propiedades ancho (`width`) y alto (`height`)
+
+##### splash
 Al igual que el tag `icon`, el tag `splash` define cuales van a ser las splashes de nuestra aplicacion (la pantalla que aparece mientras la aplicacion se carga) a traves de la propiedad `src`.
 
 Van a notar que en nuestro `config.xml` estos tags estan cambiados por algo como:
